@@ -70,7 +70,7 @@ def extract(run, job, archive):
         raise ValueError("Incomplete log for successful job " + str(job["id"]))
     if outcome == "success" and host != actual:
         outcome = "different-host"
-    if outcome == "success" and case in ("image-pin", "cold-pin", "warm-pin") and any(
+    if outcome == "success" and case in ("image-pin", "cold-pin", "warm-pin", "cache-miss") and any(
             "syncing channel updates for" in line for _, line in verify):
         outcome = "installed-during-verification"
     elapsed = (verify[0][0] - measure[0][0]).total_seconds() if measure and verify else None

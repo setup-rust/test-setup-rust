@@ -15,6 +15,9 @@ on:
       repeats:
         description: Independent samples per combination
         default: '[1]'
+      cache-pin:
+        description: Exact pin for a cache-miss measurement
+        default: '1.83.0'
       runners:
         description: JSON array of GitHub runner labels
         default: '["ubuntu-24.04","ubuntu-24.04-arm","macos-15-intel","macos-15","windows-2025","windows-11-arm"]'
@@ -43,6 +46,7 @@ jobs:
         shell: bash
         env:
           BENCH_CASE: ${{ matrix.case }}
+          CACHE_PIN: ${{ inputs.cache-pin }}
         run: |
           rustc +stable -vV
           rustup toolchain list
@@ -56,7 +60,7 @@ jobs:
             latest) version=stable ;;
             image-pin) version=$(rustc +stable -V | cut -d' ' -f2) ;;
             cold-pin|warm-pin) version=1.85.1 ;;
-            cache-miss) version=1.84.1 ;;
+            cache-miss) [[ "$CACHE_PIN" =~ ^1\.[0-9]+\.[0-9]+$ ]]; version=$CACHE_PIN ;;
             *) exit 1 ;;
           esac
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -80,7 +84,10 @@ jobs:
           EXPECTED: ${{ steps.select.outputs.version }}
         run: |
           rustc -vV
-          if [[ "$CASE" == cache-miss && "$ACTION" =~ ^(setup-rust|baseline)$ ]]; then [[ "$SOURCE" == upstream || "$SOURCE" == mirror || "$SOURCE" == github ]]; fi
+          if [[ "$CASE" == cache-miss && "$ACTION" =~ ^(setup-rust|baseline)$ ]]; then
+            echo 'SETUP_RUST_SAVE_CACHE=false' >> "$GITHUB_ENV"
+            [[ "$SOURCE" == upstream || "$SOURCE" == mirror || "$SOURCE" == github ]]
+          fi
           actual=$(rustc -vV | sed -n 's/^host: //p' | tr -d '\r')
           [[ "$actual" == "$BENCH_HOST" ]] || { echo "Expected $BENCH_HOST, got $actual"; exit 1; }
           if [[ "$EXPECTED" != stable ]]; then
