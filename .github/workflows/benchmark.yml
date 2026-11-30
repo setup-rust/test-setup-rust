@@ -15,6 +15,9 @@ on:
       repeats:
         description: Independent samples per combination
         default: '[1]'
+      runners:
+        description: JSON array of GitHub runner labels
+        default: '["ubuntu-24.04","ubuntu-24.04-arm","macos-15-intel","macos-15","windows-2025","windows-11-arm"]'
 permissions:
   contents: read
 jobs:
@@ -26,7 +29,7 @@ jobs:
     strategy: &strategy
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15, windows-2025, windows-11-arm]
+        os: ${{ fromJSON(inputs.runners) }}
         case: ${{ fromJSON(inputs.cases) }}
         sample: ${{ fromJSON(inputs.repeats) }}
     steps:
@@ -42,9 +45,14 @@ jobs:
           BENCH_CASE: ${{ matrix.case }}
         run: |
           rustc +stable -vV
+          rustup toolchain list
+          for name in $(rustup toolchain list | cut -d' ' -f1); do
+            echo "Installed: $name $(rustc "+$name" -V)"
+          done
           echo "host=$(rustc +stable -vV | sed -n 's/^host: //p' | tr -d '\r')" >> "$GITHUB_OUTPUT"
           case "$BENCH_CASE" in
             default) version=stable ;;
+            latest) version=stable ;;
             image-pin) version=$(rustc +stable -V | cut -d' ' -f2) ;;
             cold-pin|warm-pin) version=1.85.1 ;;
             *) exit 1 ;;
@@ -52,9 +60,10 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
-        uses: setup-rust/setup-rust@510a75724e50970925e068b8ba65942aa938543a
+        uses: setup-rust/setup-rust@e8d1c79c5321ac7f08e4a95e65ff8088d4ac4be9
         with:
-          rust-version: ${{ matrix.case != 'default' && steps.select.outputs.version || '' }}
+          rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
+          cache: ${{ matrix.case != 'cold-pin' }}
       - &verify
         name: Check compiler and run a program
         shell: bash
@@ -63,7 +72,8 @@ jobs:
           EXPECTED: ${{ steps.select.outputs.version }}
         run: |
           rustc -vV
-          echo "Expected image host $BENCH_HOST"
+          actual=$(rustc -vV | sed -n 's/^host: //p' | tr -d '\r')
+          [[ "$actual" == "$BENCH_HOST" ]] || { echo "Expected $BENCH_HOST, got $actual"; exit 1; }
           if [[ "$EXPECTED" != stable ]]; then
             [[ "$(rustc -V | cut -d' ' -f2)" == "$EXPECTED" ]]
             cargo "+$EXPECTED" -V
