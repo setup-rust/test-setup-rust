@@ -60,7 +60,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
-        uses: setup-rust/setup-rust@e8d1c79c5321ac7f08e4a95e65ff8088d4ac4be9
+        uses: setup-rust/setup-rust@33be0091558ee05c51f80dfdf4af1d3b15ebae8a
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
           cache: ${{ matrix.case != 'cold-pin' }}
