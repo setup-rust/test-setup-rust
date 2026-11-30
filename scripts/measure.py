@@ -51,6 +51,7 @@ def extract(run, job, archive):
                 post_log_seconds=round((post[-1][0]-post[0][0]).total_seconds(), 4) if post else "",
                 image=value(before, "image="), image_rust=value(before, "rustc "),
                 installed=" | ".join(s[11:] for _, s in before if s.startswith("Installed: ")),
+                tool_cache_dirs=" | ".join(s for _, s in before if re.match(r"^(?:/|[A-Za-z]:[\\/]).*rust", s, re.I)),
                 compiler=value(verify, "rustc "), image_host=host, compiler_host=actual, source=source)
 
 
