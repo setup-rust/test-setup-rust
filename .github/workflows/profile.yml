@@ -1,6 +1,11 @@
 name: Cold install profile
 on:
   workflow_dispatch:
+    inputs:
+      revision:
+        description: Action to profile
+        type: choice
+        options: [optimized, baseline]
 permissions:
   contents: read
 jobs:
@@ -15,8 +20,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Profile Rust 1.85.1
+      - name: Profile Rust 1.85.1 (baseline)
+        if: inputs.revision == 'baseline'
         uses: setup-rust/setup-rust@6edfecacb34ac44250ac6499857e7e1d0cd69b13
+        env:
+          NODE_OPTIONS: --require ./scripts/profile-cold.cjs
+          RUSTUP_LOG: rustup=debug
+        with:
+          rust-version: '1.85.1'
+          cache: 'false'
+      - name: Profile Rust 1.85.1 (optimized)
+        if: inputs.revision == 'optimized'
+        uses: setup-rust/setup-rust@bc3a268af4b3857f79d3c621b267d0a652a953c4
         env:
           NODE_OPTIONS: --require ./scripts/profile-cold.cjs
           RUSTUP_LOG: rustup=debug
