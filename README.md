@@ -26,7 +26,7 @@ The timer starts at the setup step’s first log line and stops at the verificat
 
 ## Reproduce a comparison
 
-Open the [Benchmark workflow](https://github.com/setup-rust/test-setup-rust/actions/workflows/benchmark.yml) and choose actions, runner labels, cases and sample numbers. The workflow pins compared actions by commit. Extract the completed run with the GitHub CLI and Python 3.11 or later.
+Open the [Benchmark workflow](https://github.com/setup-rust/test-setup-rust/actions/workflows/benchmark.yml) and choose actions, runner labels, cases and sample numbers. The workflow pins compared actions by commit. Select `v1` to exercise the public release tag as a consumer. Extract the completed run with the GitHub CLI and Python 3.11 or later.
 
 ```sh
 python3 scripts/measure.py RUN_ID --cache-dir /tmp/rust-benchmark-logs --output samples.csv

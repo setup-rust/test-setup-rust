@@ -61,7 +61,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
-        uses: setup-rust/setup-rust@cb7608398a18581eace3035f3b88ede3add291b9
+        uses: setup-rust/setup-rust@6edfecacb34ac44250ac6499857e7e1d0cd69b13 # v1.0.0
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
           cache: ${{ matrix.case != 'cold-pin' }}
@@ -77,6 +77,7 @@ jobs:
           [[ "$actual" == "$BENCH_HOST" ]] || { echo "Expected $BENCH_HOST, got $actual"; exit 1; }
           if [[ "$EXPECTED" != stable ]]; then
             [[ "$(rustc -V | cut -d' ' -f2)" == "$EXPECTED" ]]
+            rustup toolchain list | tr -d '\r' | cut -d' ' -f1 | grep -Fx "$EXPECTED-$BENCH_HOST"
             cargo "+$EXPECTED" -V
           fi
           echo 'fn main() { println!("ready"); }' > "$RUNNER_TEMP/main.rs"
@@ -137,4 +138,19 @@ jobs:
         uses: moonrepo/setup-rust@abb2d32350334249b178c401e5ec5836e0cd88d3
         with:
           channel: ${{ steps.select.outputs.version }}
+      - *verify
+  release:
+    if: contains(fromJSON(inputs.actions), 'v1')
+    name: v1 / ${{ matrix.case }} / ${{ matrix.os }} / ${{ matrix.sample }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy: *strategy
+    steps:
+      - *checkout
+      - *select
+      - name: Measure v1
+        uses: setup-rust/setup-rust@v1
+        with:
+          rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
+          cache: ${{ matrix.case != 'cold-pin' }}
       - *verify

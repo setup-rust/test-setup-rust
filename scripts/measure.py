@@ -76,7 +76,7 @@ def main():
                                               base + "/jobs?per_page=100"]))
     with ZipFile(path) as archive:
         rows = [extract(args.run, job, archive) for page in jobs for job in page["jobs"]
-                if len(job["name"].split(" / ")) == 4]
+                if job["conclusion"] != "skipped" and len(job["name"].split(" / ")) == 4]
     if not rows or any(not r["result"] for r in rows):
         raise ValueError("Expected a completed benchmark run")
     with args.output.open("w", newline="") as stream:
