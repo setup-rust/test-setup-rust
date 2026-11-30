@@ -1,0 +1,32 @@
+name: Cold install profile
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15, windows-2025, windows-11-arm]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Profile Rust 1.85.1
+        uses: setup-rust/setup-rust@6edfecacb34ac44250ac6499857e7e1d0cd69b13
+        env:
+          NODE_OPTIONS: --require ./scripts/profile-cold.cjs
+          RUSTUP_LOG: rustup=debug
+        with:
+          rust-version: '1.85.1'
+          cache: 'false'
+      - name: Verify the pinned compiler
+        shell: bash
+        run: |
+          rustc +1.85.1 -vV
+          echo 'fn main() { println!("ready"); }' > "$RUNNER_TEMP/main.rs"
+          rustc +1.85.1 "$RUNNER_TEMP/main.rs" -o "$RUNNER_TEMP/main.exe"
+          "$RUNNER_TEMP/main.exe"
