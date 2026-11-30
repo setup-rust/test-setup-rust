@@ -1,0 +1,129 @@
+name: Benchmark
+run-name: Benchmark ${{ inputs.label }}
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: Name for this measurement
+        default: comparison
+      actions:
+        description: JSON array of actions to measure
+        default: '["setup-rust","dtolnay"]'
+      cases:
+        description: JSON array of setup cases
+        default: '["default","image-pin","cold-pin"]'
+      repeats:
+        description: Independent samples per combination
+        default: '[1]'
+permissions:
+  contents: read
+jobs:
+  setup-rust:
+    if: contains(fromJSON(inputs.actions), 'setup-rust')
+    name: setup-rust / ${{ matrix.case }} / ${{ matrix.os }} / ${{ matrix.sample }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy: &strategy
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15, windows-2025, windows-11-arm]
+        case: ${{ fromJSON(inputs.cases) }}
+        sample: ${{ fromJSON(inputs.repeats) }}
+    steps:
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - &select
+        name: Record runner and select version
+        id: select
+        shell: bash
+        env:
+          BENCH_CASE: ${{ matrix.case }}
+        run: |
+          rustc +stable -vV
+          echo "host=$(rustc +stable -vV | sed -n 's/^host: //p' | tr -d '\r')" >> "$GITHUB_OUTPUT"
+          case "$BENCH_CASE" in
+            default) version=stable ;;
+            image-pin) version=$(rustc +stable -V | cut -d' ' -f2) ;;
+            cold-pin|warm-pin) version=1.85.1 ;;
+            *) exit 1 ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "image=$ImageOS/$ImageVersion"
+      - name: Measure setup-rust
+        uses: setup-rust/setup-rust@510a75724e50970925e068b8ba65942aa938543a
+        with:
+          rust-version: ${{ matrix.case != 'default' && steps.select.outputs.version || '' }}
+      - &verify
+        name: Check compiler and run a program
+        shell: bash
+        env:
+          BENCH_HOST: ${{ steps.select.outputs.host }}
+          EXPECTED: ${{ steps.select.outputs.version }}
+        run: |
+          rustc -vV
+          echo "Expected image host $BENCH_HOST"
+          if [[ "$EXPECTED" != stable ]]; then
+            [[ "$(rustc -V | cut -d' ' -f2)" == "$EXPECTED" ]]
+            cargo "+$EXPECTED" -V
+          fi
+          echo 'fn main() { println!("ready"); }' > "$RUNNER_TEMP/main.rs"
+          rustc "$RUNNER_TEMP/main.rs" -o "$RUNNER_TEMP/check-bin$RUNNER_OS.exe"
+          "$RUNNER_TEMP/check-bin$RUNNER_OS.exe"
+  dtolnay:
+    if: contains(fromJSON(inputs.actions), 'dtolnay')
+    name: dtolnay / ${{ matrix.case }} / ${{ matrix.os }} / ${{ matrix.sample }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy: *strategy
+    steps:
+      - *checkout
+      - *select
+      - name: Measure dtolnay
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: ${{ steps.select.outputs.version }}
+      - *verify
+  actions-rust-lang:
+    if: contains(fromJSON(inputs.actions), 'actions-rust-lang')
+    name: actions-rust-lang / ${{ matrix.case }} / ${{ matrix.os }} / ${{ matrix.sample }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy: *strategy
+    steps:
+      - *checkout
+      - *select
+      - name: Measure actions-rust-lang
+        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30
+        with:
+          toolchain: ${{ steps.select.outputs.version }}
+      - *verify
+  hecrj:
+    if: contains(fromJSON(inputs.actions), 'hecrj')
+    name: hecrj / ${{ matrix.case }} / ${{ matrix.os }} / ${{ matrix.sample }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy: *strategy
+    steps:
+      - *checkout
+      - *select
+      - name: Measure hecrj
+        uses: hecrj/setup-rust-action@110f36749599534ca96628b82f52ae67e5d95a3c
+        with:
+          rust-version: ${{ steps.select.outputs.version }}
+      - *verify
+  moonrepo:
+    if: contains(fromJSON(inputs.actions), 'moonrepo')
+    name: moonrepo / ${{ matrix.case }} / ${{ matrix.os }} / ${{ matrix.sample }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy: *strategy
+    steps:
+      - *checkout
+      - *select
+      - name: Measure moonrepo
+        uses: moonrepo/setup-rust@abb2d32350334249b178c401e5ec5836e0cd88d3
+        with:
+          channel: ${{ steps.select.outputs.version }}
+      - *verify
