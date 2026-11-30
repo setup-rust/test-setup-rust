@@ -2,9 +2,10 @@
 
 Compare the time to a usable Rust compiler on fresh GitHub-hosted runners. Each job uses one setup action, records the image’s native host and compiler, then compiles and runs a Rust program. Exact-pin jobs also invoke `cargo +<version>`. The six runner labels cover x64 and Arm64 on Ubuntu, macOS and Windows.
 
-[November 2026 measurements and runner inventories](results/2026-11-30/README.md)
+- [December 1 cold install profiles, before-and-after timings and default setup measurements](results/2026-12-01/README.md)
+- [November 30 public action measurements and runner inventories](results/2026-11-30/README.md)
 
-The repeated comparison used the v1.0.0 release candidate. The release added fixes for optional tools and Cargo MSRV inheritance. A separate run tested the published `@v1` tag and restored the pinned compiler from cache on all six platforms. [Release](https://github.com/setup-rust/setup-rust/releases/tag/v1.0.0) · [Public tag run](https://github.com/setup-rust/test-setup-rust/actions/runs/46508830675)
+The November comparison used the v1.0.0 release candidate. The release added fixes for optional tools and Cargo MSRV inheritance. A separate run tested the published `@v1` tag and restored the pinned compiler from cache on all six platforms. [Release](https://github.com/setup-rust/setup-rust/releases/tag/v1.0.0) · [Public tag run](https://github.com/setup-rust/test-setup-rust/actions/runs/46508830675)
 
 Two defaults affected the November comparison. On Windows, hecrj requested an x64 GNU compiler on both x64 and Arm64 MSVC runners. On macOS Arm64, moonrepo’s image-pin job hit the 15-minute job timeout while retrying HTTP 403 responses for cargo-cache release lookups. [Windows Arm64 log](https://github.com/setup-rust/test-setup-rust/actions/runs/46498080470/job/142128325994) · [macOS Arm64 log](https://github.com/setup-rust/test-setup-rust/actions/runs/46510988516/job/142173939721)
 
@@ -15,6 +16,7 @@ Two defaults affected the November comparison. On Windows, hecrj requested an x6
 | `default` | The action’s normal stable setup | Some actions check for a new release. setup-rust uses the image’s stable release. |
 | `image-pin` | The exact patch already installed under the stable name | The action must make the named pin usable through rustup. |
 | `cold-pin` | Rust 1.85.1 on a fresh runner | In the repeated comparison, setup-rust’s remote archive cache is disabled for this case. The job includes installation and verification of the distribution. |
+| `cache-miss` | An exact version selected with `cache-pin` | Includes cache lookups. Successful setup-rust samples must download the distribution, and post-job cache uploads are disabled for this case. |
 | `warm-pin` | Rust 1.85.1 with remote caching enabled | The `source` column identifies actual cache hits. A first run can seed the cache. |
 | `latest` | Resolve current upstream stable | Use this to compare workflows that need a newly released patch immediately. |
 
@@ -43,6 +45,12 @@ Use `--attempt` to select a specific GitHub rerun attempt. Generate the November
 ```sh
 cd results/2026-11-30
 python3 ../../scripts/report.py public-actions.csv repeated.csv --retry macos-retry.csv --retry paired-retry.csv --consumer v1-consumer.csv --seed cache-seed.csv
+```
+
+To reproduce the cold install tables from the committed measurements:
+
+```sh
+python3 scripts/compare-installs.py results/2026-12-01
 ```
 
 ## License

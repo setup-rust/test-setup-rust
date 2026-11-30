@@ -13,7 +13,7 @@ const win = process.platform === 'win32';
 
 function run(cmd, args, cwd, env) {
   const result = spawnSync(cmd, args, { cwd, env, encoding: 'utf8' });
-  if (result.status !== 0) throw Error(result.stderr || result.stdout || String(result.error));
+  if (result.status !== 0 || result.stderr?.includes('Using rustup to finish')) throw Error(result.stderr || result.stdout || String(result.error));
   return result.stdout;
 }
 
@@ -29,11 +29,10 @@ function measure(action) {
     GITHUB_ENV: join(dir, 'env'), GITHUB_PATH: join(dir, 'path') };
   try {
     const started = performance.now();
-    const log = run(process.execPath, [action], dir, env);
+    run(process.execPath, [action], dir, env);
     const elapsed = Number(((performance.now() - started) / 1000).toFixed(4));
     const values = Object.fromEntries(fs.readFileSync(output, 'utf8').trim().split(/\r?\n/).map(line => line.split('=')));
-    if (values['rust-version'] !== version || values.host !== host || values.source !== 'upstream' ||
-        log.includes('Using rustup to finish')) throw Error('Unexpected toolchain or download source: ' + log);
+    if (values['rust-version'] !== version || values.host !== host || values.source !== 'upstream') throw Error('Unexpected toolchain or download source: ' + JSON.stringify(values));
     run('cargo', ['+' + version, '-V'], dir, env);
     fs.writeFileSync(join(dir, 'main.rs'), 'fn main() { println!("ready"); }');
     const exe = join(dir, win ? 'check.exe' : 'check');

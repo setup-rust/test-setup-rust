@@ -1,0 +1,190 @@
+run,revision,runner,ms,event,name
+46523189614,v1.0.0,macos-15,18,start,action
+46523189614,v1.0.0,macos-15,34,spawn,rustc -vV
+46523189614,v1.0.0,macos-15,301,exit,rustc -vV
+46523189614,v1.0.0,macos-15,302,spawn,rustup --version
+46523189614,v1.0.0,macos-15,363,exit,rustup --version
+46523189614,v1.0.0,macos-15,382,fetch,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15,394,fetch,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,macos-15,480,received,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,macos-15,533,received,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15,535,spawn,gpgv --homedir
+46523189614,v1.0.0,macos-15,585,exit,gpgv --homedir
+46523189614,v1.0.0,macos-15,625,spawn,rustup toolchain
+46523189614,v1.0.0,macos-15,655,requested,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,macos-15,663,served,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,macos-15,668,requested,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15,670,served,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15,701,requested,cargo-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,701,requested,rust-std-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,702,fetch,cargo-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,702,fetch,rust-std-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,783,received,cargo-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,814,served,cargo-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,824,requested,rustc-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,825,fetch,rustc-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,1034,received,rust-std-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,1188,served,rust-std-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,1937,received,rustc-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,2189,served,rustc-1.85.1-aarch64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15,7247,exit,rustup toolchain
+46523189614,v1.0.0,macos-15,7249,spawn,rustc -vV
+46523189614,v1.0.0,macos-15,7263,exit,rustc -vV
+46523189614,v1.0.0,macos-15,7265,end,action
+46523189614,v1.0.0,ubuntu-24.04-arm,19,start,action
+46523189614,v1.0.0,ubuntu-24.04-arm,44,spawn,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04-arm,2139,exit,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04-arm,2139,spawn,rustup --version
+46523189614,v1.0.0,ubuntu-24.04-arm,3015,exit,rustup --version
+46523189614,v1.0.0,ubuntu-24.04-arm,3036,fetch,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04-arm,3045,fetch,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,ubuntu-24.04-arm,3068,received,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,ubuntu-24.04-arm,3079,received,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04-arm,3083,spawn,gpgv --homedir
+46523189614,v1.0.0,ubuntu-24.04-arm,3113,exit,gpgv --homedir
+46523189614,v1.0.0,ubuntu-24.04-arm,3152,spawn,rustup toolchain
+46523189614,v1.0.0,ubuntu-24.04-arm,3246,requested,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,ubuntu-24.04-arm,3248,served,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,ubuntu-24.04-arm,3266,requested,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04-arm,3266,served,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04-arm,3285,requested,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3285,requested,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3286,fetch,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3287,fetch,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3421,received,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3469,requested,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3470,fetch,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,3904,received,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,4035,served,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,4759,received,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,4938,served,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04-arm,9534,exit,rustup toolchain
+46523189614,v1.0.0,ubuntu-24.04-arm,9535,spawn,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04-arm,9549,exit,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04-arm,9550,end,action
+46523189614,v1.0.0,windows-2025,26,start,action
+46523189614,v1.0.0,windows-2025,47,spawn,rustc.exe -vV
+46523189614,v1.0.0,windows-2025,3206,exit,rustc.exe -vV
+46523189614,v1.0.0,windows-2025,3207,spawn,rustup.exe --version
+46523189614,v1.0.0,windows-2025,3904,exit,rustup.exe --version
+46523189614,v1.0.0,windows-2025,3925,fetch,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-2025,3938,fetch,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,windows-2025,3992,received,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,windows-2025,4038,received,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-2025,4047,spawn,gpgv.exe --homedir
+46523189614,v1.0.0,windows-2025,4275,exit,gpgv.exe --homedir
+46523189614,v1.0.0,windows-2025,4310,spawn,rustup.exe toolchain
+46523189614,v1.0.0,windows-2025,4530,requested,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,windows-2025,4533,served,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,windows-2025,4549,requested,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-2025,4549,served,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-2025,4605,requested,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,4606,requested,cargo-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,4607,fetch,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,4608,fetch,cargo-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,4762,received,cargo-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,4808,received,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,4821,served,cargo-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,5028,requested,rustc-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,5031,fetch,rustc-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,5786,received,rustc-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-2025,11377,exit,rustup.exe toolchain
+46523189614,v1.0.0,windows-2025,11378,spawn,rustc.exe -vV
+46523189614,v1.0.0,windows-2025,11404,exit,rustc.exe -vV
+46523189614,v1.0.0,windows-2025,11406,end,action
+46523189614,v1.0.0,windows-11-arm,84,start,action
+46523189614,v1.0.0,windows-11-arm,123,spawn,rustc.exe -vV
+46523189614,v1.0.0,windows-11-arm,3276,exit,rustc.exe -vV
+46523189614,v1.0.0,windows-11-arm,3277,spawn,rustup.exe --version
+46523189614,v1.0.0,windows-11-arm,3863,exit,rustup.exe --version
+46523189614,v1.0.0,windows-11-arm,3912,fetch,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-11-arm,3930,fetch,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,windows-11-arm,3962,received,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,windows-11-arm,3981,received,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-11-arm,3990,spawn,gpgv.exe --homedir
+46523189614,v1.0.0,windows-11-arm,4320,exit,gpgv.exe --homedir
+46523189614,v1.0.0,windows-11-arm,4370,spawn,rustup.exe toolchain
+46523189614,v1.0.0,windows-11-arm,4627,requested,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,windows-11-arm,4630,served,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,windows-11-arm,4638,requested,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-11-arm,4639,served,channel-rust-1.85.1.toml
+46523189614,v1.0.0,windows-11-arm,4681,requested,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,4682,requested,cargo-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,4684,fetch,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,4685,fetch,cargo-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,4896,received,cargo-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,5064,served,cargo-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,5117,received,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,5118,requested,rustc-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,5120,fetch,rustc-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,5466,served,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,6264,received,rustc-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,6557,served,rustc-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46523189614,v1.0.0,windows-11-arm,11756,exit,rustup.exe toolchain
+46523189614,v1.0.0,windows-11-arm,11757,spawn,rustc.exe -vV
+46523189614,v1.0.0,windows-11-arm,11799,exit,rustc.exe -vV
+46523189614,v1.0.0,windows-11-arm,11802,end,action
+46523189614,v1.0.0,ubuntu-24.04,23,start,action
+46523189614,v1.0.0,ubuntu-24.04,39,spawn,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04,485,exit,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04,486,spawn,rustup --version
+46523189614,v1.0.0,ubuntu-24.04,595,exit,rustup --version
+46523189614,v1.0.0,ubuntu-24.04,624,fetch,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04,639,fetch,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,ubuntu-24.04,679,received,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,ubuntu-24.04,691,received,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04,695,spawn,gpgv --homedir
+46523189614,v1.0.0,ubuntu-24.04,707,exit,gpgv --homedir
+46523189614,v1.0.0,ubuntu-24.04,787,spawn,rustup toolchain
+46523189614,v1.0.0,ubuntu-24.04,947,requested,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,ubuntu-24.04,955,served,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,ubuntu-24.04,959,requested,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04,960,served,channel-rust-1.85.1.toml
+46523189614,v1.0.0,ubuntu-24.04,1015,requested,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1015,requested,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1016,fetch,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1017,fetch,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1109,received,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1177,served,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1243,requested,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1244,fetch,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1349,received,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1512,served,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1736,received,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,1856,served,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46523189614,v1.0.0,ubuntu-24.04,9518,exit,rustup toolchain
+46523189614,v1.0.0,ubuntu-24.04,9519,spawn,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04,9529,exit,rustc -vV
+46523189614,v1.0.0,ubuntu-24.04,9531,end,action
+46523189614,v1.0.0,macos-15-intel,68,start,action
+46523189614,v1.0.0,macos-15-intel,103,spawn,rustc -vV
+46523189614,v1.0.0,macos-15-intel,680,exit,rustc -vV
+46523189614,v1.0.0,macos-15-intel,681,spawn,rustup --version
+46523189614,v1.0.0,macos-15-intel,854,exit,rustup --version
+46523189614,v1.0.0,macos-15-intel,908,fetch,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15-intel,933,fetch,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,macos-15-intel,1024,received,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15-intel,1033,received,channel-rust-1.85.1.toml.asc
+46523189614,v1.0.0,macos-15-intel,1041,spawn,gpgv --homedir
+46523189614,v1.0.0,macos-15-intel,1125,exit,gpgv --homedir
+46523189614,v1.0.0,macos-15-intel,1237,spawn,rustup toolchain
+46523189614,v1.0.0,macos-15-intel,1297,requested,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,macos-15-intel,1308,served,channel-rust-1.85.1.toml.sha256
+46523189614,v1.0.0,macos-15-intel,1398,requested,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15-intel,1410,served,channel-rust-1.85.1.toml
+46523189614,v1.0.0,macos-15-intel,1501,requested,cargo-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,1502,requested,rust-std-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,1504,fetch,cargo-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,1505,fetch,rust-std-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,1950,received,cargo-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,2334,served,cargo-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,2419,requested,rustc-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,2422,fetch,rustc-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,3622,received,rust-std-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,4978,served,rust-std-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,5746,received,rustc-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,6427,served,rustc-1.85.1-x86_64-apple-darwin.tar.xz
+46523189614,v1.0.0,macos-15-intel,23517,exit,rustup toolchain
+46523189614,v1.0.0,macos-15-intel,23519,spawn,rustc -vV
+46523189614,v1.0.0,macos-15-intel,23575,exit,rustc -vV
+46523189614,v1.0.0,macos-15-intel,23604,end,action

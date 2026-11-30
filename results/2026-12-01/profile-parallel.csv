@@ -1,0 +1,147 @@
+run,revision,runner,ms,event,name
+46526548154,parallel,ubuntu-24.04-arm,19,start,action
+46526548154,parallel,ubuntu-24.04-arm,56,fetch,channel-rust-1.85.1.toml
+46526548154,parallel,ubuntu-24.04-arm,64,fetch,channel-rust-1.85.1.toml.asc
+46526548154,parallel,ubuntu-24.04-arm,113,received,channel-rust-1.85.1.toml.asc
+46526548154,parallel,ubuntu-24.04-arm,133,received,channel-rust-1.85.1.toml
+46526548154,parallel,ubuntu-24.04-arm,138,spawn,gpgv --homedir
+46526548154,parallel,ubuntu-24.04-arm,148,exit,gpgv --homedir
+46526548154,parallel,ubuntu-24.04-arm,190,fetch,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04-arm,190,fetch,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04-arm,191,fetch,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04-arm,309,received,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04-arm,317,spawn,tar -xf
+46526548154,parallel,ubuntu-24.04-arm,740,exit,tar -xf
+46526548154,parallel,ubuntu-24.04-arm,861,received,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04-arm,867,spawn,tar -xf
+46526548154,parallel,ubuntu-24.04-arm,1110,received,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04-arm,1120,spawn,tar -xf
+46526548154,parallel,ubuntu-24.04-arm,2429,exit,tar -xf
+46526548154,parallel,ubuntu-24.04-arm,5257,exit,tar -xf
+46526548154,parallel,ubuntu-24.04-arm,5265,spawn,rustc -vV
+46526548154,parallel,ubuntu-24.04-arm,5282,exit,rustc -vV
+46526548154,parallel,ubuntu-24.04-arm,5289,spawn,rustc -vV
+46526548154,parallel,ubuntu-24.04-arm,5306,exit,rustc -vV
+46526548154,parallel,ubuntu-24.04-arm,5307,end,action
+46526548154,parallel,windows-2025,22,start,action
+46526548154,parallel,windows-2025,69,fetch,channel-rust-1.85.1.toml
+46526548154,parallel,windows-2025,79,fetch,channel-rust-1.85.1.toml.asc
+46526548154,parallel,windows-2025,195,received,channel-rust-1.85.1.toml.asc
+46526548154,parallel,windows-2025,254,received,channel-rust-1.85.1.toml
+46526548154,parallel,windows-2025,261,spawn,gpgv.exe --homedir
+46526548154,parallel,windows-2025,480,exit,gpgv.exe --homedir
+46526548154,parallel,windows-2025,517,fetch,cargo-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-2025,518,fetch,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-2025,518,fetch,rustc-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-2025,761,received,cargo-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-2025,764,spawn,tar.exe -xf
+46526548154,parallel,windows-2025,876,received,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-2025,880,spawn,tar.exe -xf
+46526548154,parallel,windows-2025,1341,exit,tar.exe -xf
+46526548154,parallel,windows-2025,1558,received,rustc-1.85.1-x86_64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-2025,1562,spawn,tar.exe -xf
+46526548154,parallel,windows-2025,2056,exit,tar.exe -xf
+46526548154,parallel,windows-2025,4744,exit,tar.exe -xf
+46526548154,parallel,windows-2025,5000,spawn,rustc.exe -vV
+46526548154,parallel,windows-2025,6090,exit,rustc.exe -vV
+46526548154,parallel,windows-2025,6102,spawn,rustc.exe -vV
+46526548154,parallel,windows-2025,6129,exit,rustc.exe -vV
+46526548154,parallel,windows-2025,6131,end,action
+46526548154,parallel,macos-15-intel,53,start,action
+46526548154,parallel,macos-15-intel,134,fetch,channel-rust-1.85.1.toml
+46526548154,parallel,macos-15-intel,158,fetch,channel-rust-1.85.1.toml.asc
+46526548154,parallel,macos-15-intel,295,received,channel-rust-1.85.1.toml.asc
+46526548154,parallel,macos-15-intel,310,received,channel-rust-1.85.1.toml
+46526548154,parallel,macos-15-intel,317,spawn,gpgv --homedir
+46526548154,parallel,macos-15-intel,394,exit,gpgv --homedir
+46526548154,parallel,macos-15-intel,479,fetch,rust-std-1.85.1-x86_64-apple-darwin.tar.xz
+46526548154,parallel,macos-15-intel,480,fetch,rustc-1.85.1-x86_64-apple-darwin.tar.xz
+46526548154,parallel,macos-15-intel,481,fetch,cargo-1.85.1-x86_64-apple-darwin.tar.xz
+46526548154,parallel,macos-15-intel,930,received,cargo-1.85.1-x86_64-apple-darwin.tar.xz
+46526548154,parallel,macos-15-intel,967,spawn,tar -xf
+46526548154,parallel,macos-15-intel,1786,received,rust-std-1.85.1-x86_64-apple-darwin.tar.xz
+46526548154,parallel,macos-15-intel,1830,spawn,tar -xf
+46526548154,parallel,macos-15-intel,2378,exit,tar -xf
+46526548154,parallel,macos-15-intel,3057,received,rustc-1.85.1-x86_64-apple-darwin.tar.xz
+46526548154,parallel,macos-15-intel,3068,spawn,tar -xf
+46526548154,parallel,macos-15-intel,5959,exit,tar -xf
+46526548154,parallel,macos-15-intel,10747,exit,tar -xf
+46526548154,parallel,macos-15-intel,10780,spawn,rustc -vV
+46526548154,parallel,macos-15-intel,10817,exit,rustc -vV
+46526548154,parallel,macos-15-intel,10841,spawn,rustc -vV
+46526548154,parallel,macos-15-intel,10869,exit,rustc -vV
+46526548154,parallel,macos-15-intel,10873,end,action
+46526548154,parallel,ubuntu-24.04,23,start,action
+46526548154,parallel,ubuntu-24.04,89,fetch,channel-rust-1.85.1.toml
+46526548154,parallel,ubuntu-24.04,104,fetch,channel-rust-1.85.1.toml.asc
+46526548154,parallel,ubuntu-24.04,165,received,channel-rust-1.85.1.toml.asc
+46526548154,parallel,ubuntu-24.04,217,received,channel-rust-1.85.1.toml
+46526548154,parallel,ubuntu-24.04,225,spawn,gpgv --homedir
+46526548154,parallel,ubuntu-24.04,240,exit,gpgv --homedir
+46526548154,parallel,ubuntu-24.04,309,fetch,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04,310,fetch,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04,310,fetch,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04,446,received,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04,453,spawn,tar -xf
+46526548154,parallel,ubuntu-24.04,894,received,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04,901,spawn,tar -xf
+46526548154,parallel,ubuntu-24.04,1238,received,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz
+46526548154,parallel,ubuntu-24.04,1246,spawn,tar -xf
+46526548154,parallel,ubuntu-24.04,1424,exit,tar -xf
+46526548154,parallel,ubuntu-24.04,3441,exit,tar -xf
+46526548154,parallel,ubuntu-24.04,6604,exit,tar -xf
+46526548154,parallel,ubuntu-24.04,6612,spawn,rustc -vV
+46526548154,parallel,ubuntu-24.04,6630,exit,rustc -vV
+46526548154,parallel,ubuntu-24.04,6639,spawn,rustc -vV
+46526548154,parallel,ubuntu-24.04,6655,exit,rustc -vV
+46526548154,parallel,ubuntu-24.04,6658,end,action
+46526548154,parallel,macos-15,16,start,action
+46526548154,parallel,macos-15,32,spawn,rustup --version
+46526548154,parallel,macos-15,330,exit,rustup --version
+46526548154,parallel,macos-15,349,fetch,channel-rust-1.85.1.toml
+46526548154,parallel,macos-15,360,fetch,channel-rust-1.85.1.toml.asc
+46526548154,parallel,macos-15,429,received,channel-rust-1.85.1.toml.asc
+46526548154,parallel,macos-15,463,received,channel-rust-1.85.1.toml
+46526548154,parallel,macos-15,465,spawn,gpgv --homedir
+46526548154,parallel,macos-15,501,exit,gpgv --homedir
+46526548154,parallel,macos-15,543,fetch,cargo-1.85.1-aarch64-apple-darwin.tar.xz
+46526548154,parallel,macos-15,543,fetch,rust-std-1.85.1-aarch64-apple-darwin.tar.xz
+46526548154,parallel,macos-15,544,fetch,rustc-1.85.1-aarch64-apple-darwin.tar.xz
+46526548154,parallel,macos-15,620,received,cargo-1.85.1-aarch64-apple-darwin.tar.xz
+46526548154,parallel,macos-15,623,spawn,tar -xf
+46526548154,parallel,macos-15,965,received,rust-std-1.85.1-aarch64-apple-darwin.tar.xz
+46526548154,parallel,macos-15,975,spawn,tar -xf
+46526548154,parallel,macos-15,1176,received,rustc-1.85.1-aarch64-apple-darwin.tar.xz
+46526548154,parallel,macos-15,1183,spawn,tar -xf
+46526548154,parallel,macos-15,1278,exit,tar -xf
+46526548154,parallel,macos-15,2852,exit,tar -xf
+46526548154,parallel,macos-15,4703,exit,tar -xf
+46526548154,parallel,macos-15,4715,spawn,rustc -vV
+46526548154,parallel,macos-15,4752,exit,rustc -vV
+46526548154,parallel,macos-15,4760,spawn,rustc -vV
+46526548154,parallel,macos-15,4771,exit,rustc -vV
+46526548154,parallel,macos-15,4773,end,action
+46526548154,parallel,windows-11-arm,86,start,action
+46526548154,parallel,windows-11-arm,193,fetch,channel-rust-1.85.1.toml
+46526548154,parallel,windows-11-arm,211,fetch,channel-rust-1.85.1.toml.asc
+46526548154,parallel,windows-11-arm,240,received,channel-rust-1.85.1.toml.asc
+46526548154,parallel,windows-11-arm,259,received,channel-rust-1.85.1.toml
+46526548154,parallel,windows-11-arm,273,spawn,gpgv.exe --homedir
+46526548154,parallel,windows-11-arm,622,exit,gpgv.exe --homedir
+46526548154,parallel,windows-11-arm,660,fetch,cargo-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-11-arm,661,fetch,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-11-arm,662,fetch,rustc-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-11-arm,966,received,cargo-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-11-arm,987,spawn,tar.exe -xf
+46526548154,parallel,windows-11-arm,1403,received,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-11-arm,1420,spawn,tar.exe -xf
+46526548154,parallel,windows-11-arm,1593,exit,tar.exe -xf
+46526548154,parallel,windows-11-arm,2223,received,rustc-1.85.1-aarch64-pc-windows-msvc.tar.xz
+46526548154,parallel,windows-11-arm,2230,spawn,tar.exe -xf
+46526548154,parallel,windows-11-arm,2551,exit,tar.exe -xf
+46526548154,parallel,windows-11-arm,6072,exit,tar.exe -xf
+46526548154,parallel,windows-11-arm,6260,spawn,rustc.exe -vV
+46526548154,parallel,windows-11-arm,7518,exit,rustc.exe -vV
+46526548154,parallel,windows-11-arm,7537,spawn,rustc.exe -vV
+46526548154,parallel,windows-11-arm,7588,exit,rustc.exe -vV
+46526548154,parallel,windows-11-arm,7591,end,action

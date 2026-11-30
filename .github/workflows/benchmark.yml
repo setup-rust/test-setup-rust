@@ -67,8 +67,6 @@ jobs:
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
         id: measured
-        env:
-          ACTIONS_CACHE_MODE: ${{ matrix.case == 'cache-miss' && 'read' || '' }}
         uses: setup-rust/setup-rust@5b8cd5eb1e2bcaae5493218531c6c14a546cda69
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
@@ -109,8 +107,6 @@ jobs:
       - *select
       - name: Measure baseline
         id: measured
-        env:
-          ACTIONS_CACHE_MODE: ${{ matrix.case == 'cache-miss' && 'read' || '' }}
         uses: setup-rust/setup-rust@6edfecacb34ac44250ac6499857e7e1d0cd69b13 # v1.0.0
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}

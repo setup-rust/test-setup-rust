@@ -1,0 +1,17 @@
+run,revision,runner,replicate,sample,baseline_first,baseline_s,optimized_s
+46533252432,parallel,windows-11-arm,2,1,False,8.1188,6.9737
+46533252432,parallel,windows-11-arm,2,2,True,6.9612,6.1877
+46533252432,parallel,windows-11-arm,2,3,False,6.8714,6.1542
+46533252432,parallel,windows-11-arm,2,4,True,6.8784,6.0345
+46533252432,parallel,macos-15-intel,1,1,True,15.2223,7.33
+46533252432,parallel,macos-15-intel,1,2,False,14.2508,9.9956
+46533252432,parallel,macos-15-intel,1,3,True,13.9438,7.3793
+46533252432,parallel,macos-15-intel,1,4,False,10.251,9.4287
+46533252432,parallel,macos-15-intel,2,1,False,14.1616,13.0353
+46533252432,parallel,macos-15-intel,2,2,True,11.0818,8.4758
+46533252432,parallel,macos-15-intel,2,3,False,11.8616,7.6938
+46533252432,parallel,macos-15-intel,2,4,True,10.5313,7.4902
+46533252432,parallel,windows-11-arm,1,1,True,8.9848,5.9034
+46533252432,parallel,windows-11-arm,1,2,False,6.4856,5.9109
+46533252432,parallel,windows-11-arm,1,3,True,6.5309,5.8695
+46533252432,parallel,windows-11-arm,1,4,False,6.7871,5.9641

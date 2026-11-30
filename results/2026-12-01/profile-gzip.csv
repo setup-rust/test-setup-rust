@@ -1,0 +1,183 @@
+run,revision,runner,ms,event,name
+46523904206,gzip-trial,windows-11-arm,81,start,action
+46523904206,gzip-trial,windows-11-arm,118,spawn,rustc.exe -vV
+46523904206,gzip-trial,windows-11-arm,3030,exit,rustc.exe -vV
+46523904206,gzip-trial,windows-11-arm,3077,fetch,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-11-arm,3094,fetch,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,windows-11-arm,3137,received,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-11-arm,3140,received,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,windows-11-arm,3148,spawn,gpgv.exe --homedir
+46523904206,gzip-trial,windows-11-arm,3481,exit,gpgv.exe --homedir
+46523904206,gzip-trial,windows-11-arm,3520,fetch,rustc-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,3521,fetch,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,3522,fetch,cargo-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,3995,received,cargo-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,4608,received,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,6003,received,rustc-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,6031,spawn,rustup.exe toolchain
+46523904206,gzip-trial,windows-11-arm,6719,requested,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,windows-11-arm,6722,served,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,windows-11-arm,6730,requested,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-11-arm,6731,served,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-11-arm,6774,requested,cargo-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,6775,requested,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,6832,served,cargo-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,6950,requested,rustc-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,7089,served,rust-std-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,7832,served,rustc-1.85.1-aarch64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-11-arm,11657,exit,rustup.exe toolchain
+46523904206,gzip-trial,windows-11-arm,11659,spawn,rustc.exe -vV
+46523904206,gzip-trial,windows-11-arm,11697,exit,rustc.exe -vV
+46523904206,gzip-trial,windows-11-arm,11700,end,action
+46523904206,gzip-trial,ubuntu-24.04,18,start,action
+46523904206,gzip-trial,ubuntu-24.04,32,spawn,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04,2382,exit,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04,2432,fetch,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04,2449,fetch,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,ubuntu-24.04,2504,received,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,ubuntu-24.04,2554,received,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04,2557,spawn,gpgv --homedir
+46523904206,gzip-trial,ubuntu-24.04,2565,exit,gpgv --homedir
+46523904206,gzip-trial,ubuntu-24.04,2645,fetch,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,2646,fetch,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,2649,fetch,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,2722,received,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,4328,received,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,6542,received,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,6556,spawn,rustup toolchain
+46523904206,gzip-trial,ubuntu-24.04,6961,requested,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,ubuntu-24.04,7065,served,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,ubuntu-24.04,7068,requested,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04,7069,served,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04,7084,requested,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,7085,requested,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,7114,served,cargo-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,7139,requested,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,7187,served,rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,7302,served,rustc-1.85.1-x86_64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04,8545,exit,rustup toolchain
+46523904206,gzip-trial,ubuntu-24.04,8545,spawn,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04,8554,exit,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04,8556,end,action
+46523904206,gzip-trial,macos-15,28,start,action
+46523904206,gzip-trial,macos-15,49,spawn,rustc -vV
+46523904206,gzip-trial,macos-15,862,exit,rustc -vV
+46523904206,gzip-trial,macos-15,862,spawn,rustup --version
+46523904206,gzip-trial,macos-15,961,exit,rustup --version
+46523904206,gzip-trial,macos-15,1016,fetch,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15,1044,fetch,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,macos-15,1204,received,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,macos-15,1272,received,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15,1276,spawn,gpgv --homedir
+46523904206,gzip-trial,macos-15,1352,exit,gpgv --homedir
+46523904206,gzip-trial,macos-15,1417,fetch,rustc-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,1417,fetch,rust-std-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,1417,fetch,cargo-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,1784,received,cargo-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,2278,received,rust-std-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,3321,received,rustc-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,3363,spawn,rustup toolchain
+46523904206,gzip-trial,macos-15,3436,requested,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,macos-15,3458,served,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,macos-15,3463,requested,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15,3465,served,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15,3503,requested,cargo-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,3503,requested,rust-std-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,3545,served,cargo-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,3564,requested,rustc-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,3807,served,rust-std-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,4070,served,rustc-1.85.1-aarch64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15,6350,exit,rustup toolchain
+46523904206,gzip-trial,macos-15,6352,spawn,rustc -vV
+46523904206,gzip-trial,macos-15,6371,exit,rustc -vV
+46523904206,gzip-trial,macos-15,6374,end,action
+46523904206,gzip-trial,ubuntu-24.04-arm,21,start,action
+46523904206,gzip-trial,ubuntu-24.04-arm,35,spawn,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04-arm,162,exit,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04-arm,183,fetch,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04-arm,192,fetch,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,ubuntu-24.04-arm,220,received,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,ubuntu-24.04-arm,234,received,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04-arm,238,spawn,gpgv --homedir
+46523904206,gzip-trial,ubuntu-24.04-arm,246,exit,gpgv --homedir
+46523904206,gzip-trial,ubuntu-24.04-arm,288,fetch,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,288,fetch,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,289,fetch,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,1964,received,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,5725,received,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,15321,spawn,rustup toolchain
+46523904206,gzip-trial,ubuntu-24.04-arm,15365,requested,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,ubuntu-24.04-arm,15367,served,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,ubuntu-24.04-arm,15374,requested,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04-arm,15375,served,channel-rust-1.85.1.toml
+46523904206,gzip-trial,ubuntu-24.04-arm,15394,requested,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,15395,requested,cargo-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,15484,requested,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523904206,gzip-trial,ubuntu-24.04-arm,15488,fetch,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523904206,gzip-trial,ubuntu-24.04-arm,15722,served,rust-std-1.85.1-aarch64-unknown-linux-gnu.tar.gz
+46523904206,gzip-trial,ubuntu-24.04-arm,16077,received,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523904206,gzip-trial,ubuntu-24.04-arm,16262,served,rustc-1.85.1-aarch64-unknown-linux-gnu.tar.xz
+46523904206,gzip-trial,ubuntu-24.04-arm,20515,exit,rustup toolchain
+46523904206,gzip-trial,ubuntu-24.04-arm,20516,spawn,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04-arm,20532,exit,rustc -vV
+46523904206,gzip-trial,ubuntu-24.04-arm,20533,end,action
+46523904206,gzip-trial,macos-15-intel,52,start,action
+46523904206,gzip-trial,macos-15-intel,77,spawn,rustc -vV
+46523904206,gzip-trial,macos-15-intel,652,exit,rustc -vV
+46523904206,gzip-trial,macos-15-intel,710,fetch,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15-intel,736,fetch,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,macos-15-intel,1424,received,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15-intel,1462,received,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,macos-15-intel,1531,spawn,gpgv --homedir
+46523904206,gzip-trial,macos-15-intel,1671,exit,gpgv --homedir
+46523904206,gzip-trial,macos-15-intel,1810,fetch,rustc-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,1812,fetch,rust-std-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,1812,fetch,cargo-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,3380,received,cargo-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,5759,received,rust-std-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,7440,received,rustc-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,7507,spawn,rustup toolchain
+46523904206,gzip-trial,macos-15-intel,7634,requested,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,macos-15-intel,7652,served,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,macos-15-intel,7908,requested,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15-intel,7913,served,channel-rust-1.85.1.toml
+46523904206,gzip-trial,macos-15-intel,8123,requested,cargo-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,8123,requested,rust-std-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,8433,served,cargo-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,9518,served,rust-std-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,9610,requested,rustc-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,12223,served,rustc-1.85.1-x86_64-apple-darwin.tar.gz
+46523904206,gzip-trial,macos-15-intel,16750,exit,rustup toolchain
+46523904206,gzip-trial,macos-15-intel,16752,spawn,rustc -vV
+46523904206,gzip-trial,macos-15-intel,16788,exit,rustc -vV
+46523904206,gzip-trial,macos-15-intel,16793,end,action
+46523904206,gzip-trial,windows-2025,48,start,action
+46523904206,gzip-trial,windows-2025,87,spawn,rustc.exe -vV
+46523904206,gzip-trial,windows-2025,3126,exit,rustc.exe -vV
+46523904206,gzip-trial,windows-2025,3153,fetch,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-2025,3167,fetch,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,windows-2025,3212,received,channel-rust-1.85.1.toml.asc
+46523904206,gzip-trial,windows-2025,3226,received,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-2025,3237,spawn,gpgv.exe --homedir
+46523904206,gzip-trial,windows-2025,3477,exit,gpgv.exe --homedir
+46523904206,gzip-trial,windows-2025,3533,fetch,rustc-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,3533,fetch,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,3534,fetch,cargo-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,5126,received,cargo-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,7068,received,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,13326,received,rustc-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,13354,spawn,rustup.exe toolchain
+46523904206,gzip-trial,windows-2025,14531,requested,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,windows-2025,14535,served,channel-rust-1.85.1.toml.sha256
+46523904206,gzip-trial,windows-2025,14786,requested,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-2025,14787,served,channel-rust-1.85.1.toml
+46523904206,gzip-trial,windows-2025,14848,requested,cargo-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,14848,requested,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,14921,served,cargo-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,14947,requested,rustc-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,15205,served,rust-std-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,15699,served,rustc-1.85.1-x86_64-pc-windows-msvc.tar.gz
+46523904206,gzip-trial,windows-2025,19872,exit,rustup.exe toolchain
+46523904206,gzip-trial,windows-2025,19874,spawn,rustc.exe -vV
+46523904206,gzip-trial,windows-2025,19906,exit,rustc.exe -vV
+46523904206,gzip-trial,windows-2025,20008,end,action
