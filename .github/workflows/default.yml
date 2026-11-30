@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: bc3a268af4b3857f79d3c621b267d0a652a953c4
+          ref: ec1b5a8c9662b8d2f08d2c1cd03632f63b8f7277
           path: optimized
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38

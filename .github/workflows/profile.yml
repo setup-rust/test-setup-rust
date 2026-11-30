@@ -31,7 +31,7 @@ jobs:
           cache: 'false'
       - name: Profile Rust 1.85.1 (optimized)
         if: inputs.revision == 'optimized'
-        uses: setup-rust/setup-rust@bc3a268af4b3857f79d3c621b267d0a652a953c4
+        uses: setup-rust/setup-rust@ec1b5a8c9662b8d2f08d2c1cd03632f63b8f7277
         env:
           NODE_OPTIONS: --require ./scripts/profile-cold.cjs
           RUSTUP_LOG: rustup=debug
