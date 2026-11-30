@@ -46,9 +46,10 @@ jobs:
         run: |
           rustc +stable -vV
           rustup toolchain list
-          for name in $(rustup toolchain list | cut -d' ' -f1); do
+          for name in $(rustup toolchain list | tr -d '\r' | cut -d' ' -f1); do
             echo "Installed: $name $(rustc "+$name" -V)"
           done
+          find "$RUNNER_TOOL_CACHE" -mindepth 1 -maxdepth 1 -iname '*rust*' -print
           echo "host=$(rustc +stable -vV | sed -n 's/^host: //p' | tr -d '\r')" >> "$GITHUB_OUTPUT"
           case "$BENCH_CASE" in
             default) version=stable ;;
@@ -60,7 +61,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
-        uses: setup-rust/setup-rust@33be0091558ee05c51f80dfdf4af1d3b15ebae8a
+        uses: setup-rust/setup-rust@cb7608398a18581eace3035f3b88ede3add291b9
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
           cache: ${{ matrix.case != 'cold-pin' }}
