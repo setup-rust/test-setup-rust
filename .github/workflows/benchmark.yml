@@ -69,7 +69,7 @@ jobs:
         id: measured
         env:
           ACTIONS_CACHE_MODE: ${{ matrix.case == 'cache-miss' && 'read' || '' }}
-        uses: setup-rust/setup-rust@ec1b5a8c9662b8d2f08d2c1cd03632f63b8f7277
+        uses: setup-rust/setup-rust@5b8cd5eb1e2bcaae5493218531c6c14a546cda69
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
           cache: ${{ matrix.case != 'cold-pin' }}
