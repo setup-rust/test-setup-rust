@@ -2,6 +2,12 @@
 
 Compare the time to a usable Rust compiler on fresh GitHub-hosted runners. Each job uses one setup action, records the image’s native host and compiler, then compiles and runs a Rust program. Exact-pin jobs also invoke `cargo +<version>`. The six runner labels cover x64 and Arm64 on Ubuntu, macOS and Windows.
 
+[November 2026 measurements and runner inventories](results/2026-11-30/README.md)
+
+The repeated comparison used the v1.0.0 release candidate. The release added fixes for optional tools and Cargo MSRV inheritance. A separate run tested the published `@v1` tag and restored the pinned compiler from cache on all six platforms. [Release](https://github.com/setup-rust/setup-rust/releases/tag/v1.0.0) · [Public tag run](https://github.com/setup-rust/test-setup-rust/actions/runs/46508830675)
+
+Two defaults affected the November comparison. On Windows, hecrj requested an x64 GNU compiler on both x64 and Arm64 MSVC runners. On macOS Arm64, moonrepo’s image-pin job hit the 15-minute job timeout while retrying HTTP 403 responses for cargo-cache release lookups. [Windows Arm64 log](https://github.com/setup-rust/test-setup-rust/actions/runs/46498080470/job/142128325994) · [macOS Arm64 log](https://github.com/setup-rust/test-setup-rust/actions/runs/46510988516/job/142173939721)
+
 ## What the cases measure
 
 | Case | Request | What affects the timing |
@@ -32,10 +38,11 @@ Open the [Benchmark workflow](https://github.com/setup-rust/test-setup-rust/acti
 python3 scripts/measure.py RUN_ID --cache-dir /tmp/rust-benchmark-logs --output samples.csv
 ```
 
-The extractor downloads one log archive per run and uses the GitHub job records for conclusions. For the combined tables, supply the public-actions CSV followed by the repeated setup-rust/dtolnay CSV.
+Use `--attempt` to select a specific GitHub rerun attempt. Generate the November tables from the repository root.
 
 ```sh
-python3 scripts/report.py public-actions.csv repeated.csv
+cd results/2026-11-30
+python3 ../../scripts/report.py public-actions.csv repeated.csv --retry macos-retry.csv --retry paired-retry.csv --consumer v1-consumer.csv --seed cache-seed.csv
 ```
 
 ## License
