@@ -57,7 +57,10 @@ jobs:
           echo "host=$(rustc +stable -vV | sed -n 's/^host: //p' | tr -d '\r')" >> "$GITHUB_OUTPUT"
           case "$BENCH_CASE" in
             default) version=stable ;;
-            latest) version=stable ;;
+            latest)
+              version=stable
+              rustup component list --installed --toolchain stable | tr -d '\r' | sort > "$RUNNER_TEMP/initial-components"
+              ;;
             image-pin) version=$(rustc +stable -V | cut -d' ' -f2) ;;
             cold-pin|warm-pin) version=1.85.1 ;;
             cache-miss) [[ "$CACHE_PIN" =~ ^1\.[0-9]+\.[0-9]+$ ]]; version=$CACHE_PIN ;;
@@ -67,7 +70,7 @@ jobs:
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
         id: measured
-        uses: setup-rust/setup-rust@c293905c7f566d065af9910b8ca4df049180defe
+        uses: setup-rust/setup-rust@41238504836a8911188e3b675b516d58c03e19d0
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
           cache: ${{ matrix.case != 'cold-pin' }}
@@ -88,6 +91,13 @@ jobs:
           fi
           actual=$(rustc -vV | sed -n 's/^host: //p' | tr -d '\r')
           [[ "$actual" == "$BENCH_HOST" ]] || { echo "Expected $BENCH_HOST, got $actual"; exit 1; }
+          if [[ "$CASE" == latest ]]; then
+            curl -fsSL --retry 3 https://static.rust-lang.org/dist/channel-rust-stable.toml > "$RUNNER_TEMP/stable.toml"
+            commit=$(sed -n '/^\[pkg\.rustc\]$/,/^\[/s/^git_commit_hash = "\([^"]*\)"$/\1/p' "$RUNNER_TEMP/stable.toml")
+            [[ -n "$commit" && "$(rustc -vV | sed -n 's/^commit-hash: //p' | tr -d '\r')" == "$commit" ]]
+            rustup component list --installed --toolchain stable | tr -d '\r' | sort > "$RUNNER_TEMP/final-components"
+            diff -u "$RUNNER_TEMP/initial-components" "$RUNNER_TEMP/final-components"
+          fi
           if [[ "$EXPECTED" != stable ]]; then
             [[ "$(rustc -V | cut -d' ' -f2)" == "$EXPECTED" ]]
             rustup toolchain list | tr -d '\r' | cut -d' ' -f1 | grep -Fx "$EXPECTED-$BENCH_HOST"

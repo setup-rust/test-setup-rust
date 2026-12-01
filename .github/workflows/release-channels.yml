@@ -1,0 +1,82 @@
+name: Rust release channels
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: setup-rust revision
+        required: true
+permissions:
+  contents: read
+jobs:
+  nightly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - &action
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: ${{ inputs.revision }}
+          path: measured
+          persist-credentials: false
+      - name: Install the October 27 nightly
+        uses: ./measured
+        env: &nightly
+          NODE_OPTIONS: --require ./scripts/replay-channel.cjs
+          REPLAY_CHANNEL: nightly
+        with:
+          rust-version: nightly
+      - run: rustc +nightly -V | grep -F 'fd542592f'
+      - name: Request rustfmt on the rolling nightly
+        uses: ./measured
+        env: *nightly
+        with:
+          rust-version: nightly
+          components: rustfmt
+      - name: Verify the October 25 compiler and formatter
+        run: |
+          rustc +nightly -V | grep -F 'ffa2e7ae8'
+          rustfmt +nightly --version
+          echo 'fn main() {}' > main.rs
+          rustfmt +nightly --check main.rs
+          rustc +nightly main.rs && ./main
+      - name: Request the same missing component on an exact date
+        uses: ./measured
+        id: dated
+        continue-on-error: true
+        with:
+          rust-version: nightly-2020-10-27
+          components: rustfmt
+      - name: Verify the pin failed and the rolling installation still works
+        env:
+          DATED_RESULT: ${{ steps.dated.outcome }}
+        run: |
+          test "$DATED_RESULT" = failure
+          rustc +nightly -V | grep -F 'ffa2e7ae8'
+          rustfmt +nightly --version
+  rollout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *action
+      - name: Upgrade across inconsistent stable metadata
+        uses: ./measured
+        id: stable
+        env:
+          NODE_OPTIONS: --require ./scripts/replay-channel.cjs
+          REPLAY_CHANNEL: rollout
+        with:
+          rust-version: latest
+      - name: Verify the compiler against the published release
+        env:
+          RELEASE: ${{ steps.stable.outputs.rust-version }}
+          COMMIT: ${{ steps.stable.outputs.commit }}
+        run: |
+          curl -fsSL "https://static.rust-lang.org/dist/channel-rust-$RELEASE.toml" > manifest.toml
+          test "$(sed -n '/^\[pkg\.rustc\]$/,/^\[/s/^git_commit_hash = "\([^"]*\)"$/\1/p' manifest.toml)" = "$COMMIT"
+          rustc +stable -vV | grep -Fx "commit-hash: $COMMIT"
