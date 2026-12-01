@@ -13,16 +13,16 @@ case "$RUNNER_OS" in
   *) exit 1 ;;
 esac
 
-flags=()
-if [[ -n ${PIN:-} ]]; then flags+=("+$PIN"); fi
-info=$(rustc "${flags[@]}" -vV | tr -d '\r')
+set --
+if [[ -n ${PIN:-} ]]; then set -- "+$PIN"; fi
+info=$(rustc "$@" -vV | tr -d '\r')
 grep -Fx "release: $EXPECTED" <<<"$info"
 grep -Fx "host: $host" <<<"$info"
 
 dir=$(mktemp -d)
 cd "$dir"
-cargo "${flags[@]}" init --name smoke --bin --vcs none .
+cargo "$@" init --name smoke --bin --vcs none .
 echo 'fn main() { println!("ready"); }' > src/main.rs
-[[ "$(cargo "${flags[@]}" run --offline --quiet | tr -d '\r')" == ready ]]
-rustc "${flags[@]}" src/main.rs -o smoke.exe
+[[ "$(cargo "$@" run --offline --quiet | tr -d '\r')" == ready ]]
+rustc "$@" src/main.rs -o smoke.exe
 [[ "$(./smoke.exe | tr -d '\r')" == ready ]]
