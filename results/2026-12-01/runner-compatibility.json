@@ -1,0 +1,1608 @@
+{
+  "platforms": {
+    "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382",
+    "testCommit": "12180b467fc33924d2f08e505faf988324e87efa",
+    "attempt": 1,
+    "candidate": "c293905c7f566d065af9910b8ca4df049180defe",
+    "jobs": [
+      {
+        "name": "Container / Alpine / Arm64 entrypoint",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422311908",
+        "host": "aarch64-unknown-linux-musl",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "alpine-3.24.4"
+      },
+      {
+        "name": "Container / Alpine / x64",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312387",
+        "host": "x86_64-unknown-linux-musl",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "alpine-3.24.4"
+      },
+      {
+        "name": "Container / debian:11-slim / ubuntu-24.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312394",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / debian:11-slim / ubuntu-24.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312664",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / debian:12-slim / ubuntu-24.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312344",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / debian:12-slim / ubuntu-24.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312485",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / rockylinux/rockylinux:9 / ubuntu-24.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312443",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / rockylinux/rockylinux:9 / ubuntu-24.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312312",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / ubuntu:22.04 / ubuntu-24.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312308",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Container / ubuntu:22.04 / ubuntu-24.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312504",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Hosted / macos-15",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312923",
+        "host": "aarch64-apple-darwin",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.0558.1"
+      },
+      {
+        "name": "Hosted / macos-15-intel",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312736",
+        "host": "x86_64-apple-darwin",
+        "preinstalled": "1.98.0",
+        "stable": "1.98.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20260824.0482.1"
+      },
+      {
+        "name": "Hosted / macos-26",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312862",
+        "host": "aarch64-apple-darwin",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.0526.1"
+      },
+      {
+        "name": "Hosted / macos-26-intel",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312881",
+        "host": "x86_64-apple-darwin",
+        "preinstalled": "1.98.0",
+        "stable": "1.98.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20260824.0517.1"
+      },
+      {
+        "name": "Hosted / macos-latest",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312620",
+        "host": "aarch64-apple-darwin",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.0526.1"
+      },
+      {
+        "name": "Hosted / ubuntu-22.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312821",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.372.1"
+      },
+      {
+        "name": "Hosted / ubuntu-22.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312518",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.201.1"
+      },
+      {
+        "name": "Hosted / ubuntu-24.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312751",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.23.1"
+      },
+      {
+        "name": "Hosted / ubuntu-24.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312758",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.193.1"
+      },
+      {
+        "name": "Hosted / ubuntu-26.04",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312679",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.9.1"
+      },
+      {
+        "name": "Hosted / ubuntu-26.04-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312707",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.195.1"
+      },
+      {
+        "name": "Hosted / ubuntu-latest",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312658",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261122.9.1"
+      },
+      {
+        "name": "Hosted / ubuntu-slim",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312640",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container"
+      },
+      {
+        "name": "Hosted / windows-11-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312701",
+        "host": "aarch64-pc-windows-msvc",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.225.2"
+      },
+      {
+        "name": "Hosted / windows-11-vs2026-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312936",
+        "host": "aarch64-pc-windows-msvc",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.225.2"
+      },
+      {
+        "name": "Hosted / windows-2022",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312610",
+        "host": "x86_64-pc-windows-msvc",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.376.1"
+      },
+      {
+        "name": "Hosted / windows-2025",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312406",
+        "host": "x86_64-pc-windows-msvc",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.321.1"
+      },
+      {
+        "name": "Hosted / windows-2025-vs2026",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312631",
+        "host": "x86_64-pc-windows-msvc",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.321.1"
+      },
+      {
+        "name": "Hosted / windows-latest",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312796",
+        "host": "x86_64-pc-windows-msvc",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.321.1"
+      },
+      {
+        "name": "Hosted / xcode-27",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312539",
+        "host": "aarch64-apple-darwin",
+        "preinstalled": "1.100.0",
+        "stable": "1.100.0",
+        "source": "preinstalled",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "20261123.0387.2"
+      },
+      {
+        "name": "Portable linker / macos-15",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312251"
+      },
+      {
+        "name": "Portable linker / macos-15-intel",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312392"
+      },
+      {
+        "name": "Portable linker / Windows GNU",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312219"
+      },
+      {
+        "name": "Portable linker / windows-11-arm",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312330"
+      },
+      {
+        "name": "Portable linker / windows-2025",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312352"
+      },
+      {
+        "name": "Rust release signatures",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583108382/job/142422312374"
+      }
+    ]
+  },
+  "registered": {
+    "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583137750",
+    "testCommit": "12180b467fc33924d2f08e505faf988324e87efa",
+    "attempt": 1,
+    "candidate": "c293905c7f566d065af9910b8ca4df049180defe",
+    "baseline": "5b8cd5eb1e2bcaae5493218531c6c14a546cda69",
+    "jobs": [
+      {
+        "name": "Self-hosted / Linux / ARM64",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583137750/job/142422421837",
+        "host": "aarch64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container",
+        "selfHostedSamples": [
+          [
+            25.434,
+            22.313
+          ],
+          [
+            26.883,
+            23.388
+          ],
+          [
+            26.38,
+            25.401
+          ],
+          [
+            24.446,
+            23.385
+          ],
+          [
+            26.507,
+            22.962
+          ],
+          [
+            27.052,
+            22.466
+          ],
+          [
+            25.909,
+            22.522
+          ],
+          [
+            26.773,
+            23.029
+          ],
+          [
+            24.413,
+            22.862
+          ],
+          [
+            26.942,
+            23.314
+          ],
+          [
+            25.28,
+            23.407
+          ],
+          [
+            26.376,
+            20.997
+          ],
+          [
+            27.977,
+            24.196
+          ],
+          [
+            28.214,
+            24.318
+          ],
+          [
+            27.799,
+            21.668
+          ],
+          [
+            26.147,
+            22.328
+          ],
+          [
+            25.17,
+            21.879
+          ],
+          [
+            26.793,
+            21.96
+          ],
+          [
+            26.865,
+            23.3
+          ],
+          [
+            26.531,
+            23.958
+          ]
+        ]
+      },
+      {
+        "name": "Self-hosted / Linux / X64",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583137750/job/142422421409",
+        "host": "x86_64-unknown-linux-gnu",
+        "preinstalled": "none",
+        "stable": "1.100.1",
+        "source": "upstream",
+        "pin": "1.85.1",
+        "pinSource": "upstream",
+        "repeat": "preinstalled",
+        "image": "container",
+        "selfHostedSamples": [
+          [
+            456.918,
+            434.165
+          ],
+          [
+            498.313,
+            438.64
+          ],
+          [
+            499.973,
+            463.039
+          ],
+          [
+            484.077,
+            467.927
+          ],
+          [
+            453.303,
+            440.632
+          ],
+          [
+            492.337,
+            443.244
+          ],
+          [
+            488.019,
+            449.842
+          ],
+          [
+            483.494,
+            473.368
+          ],
+          [
+            457.604,
+            440.768
+          ],
+          [
+            478.071,
+            499.598
+          ],
+          [
+            488.204,
+            449.255
+          ],
+          [
+            463.688,
+            452.885
+          ],
+          [
+            471.294,
+            444.215
+          ],
+          [
+            464.605,
+            432.954
+          ],
+          [
+            467.538,
+            442.386
+          ],
+          [
+            467.026,
+            440.169
+          ],
+          [
+            468.255,
+            436.622
+          ],
+          [
+            504.92,
+            455.061
+          ],
+          [
+            477.099,
+            453.22
+          ],
+          [
+            461.018,
+            442.914
+          ]
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961",
+    "testCommit": "12180b467fc33924d2f08e505faf988324e87efa",
+    "attempt": 1,
+    "candidate": "c293905c7f566d065af9910b8ca4df049180defe",
+    "baseline": "5b8cd5eb1e2bcaae5493218531c6c14a546cda69",
+    "jobs": [
+      {
+        "name": "compare (macos-15-intel)",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961/job/142422380641",
+        "hostedSamples": [
+          [
+            123.632,
+            113.897
+          ],
+          [
+            120.727,
+            111.884
+          ],
+          [
+            117.304,
+            114.575
+          ],
+          [
+            118.102,
+            114.192
+          ],
+          [
+            121.976,
+            110.546
+          ],
+          [
+            117.563,
+            109.078
+          ],
+          [
+            125.528,
+            114.85
+          ],
+          [
+            120.956,
+            117.404
+          ],
+          [
+            126.691,
+            119.339
+          ],
+          [
+            128.585,
+            121.803
+          ],
+          [
+            129.695,
+            120.459
+          ],
+          [
+            131.733,
+            121.122
+          ],
+          [
+            124.178,
+            122.929
+          ],
+          [
+            131.99,
+            117.054
+          ],
+          [
+            131.918,
+            140.571
+          ],
+          [
+            132.495,
+            122.248
+          ],
+          [
+            140.079,
+            119.439
+          ],
+          [
+            137.457,
+            132.254
+          ],
+          [
+            132.915,
+            119.266
+          ],
+          [
+            144.165,
+            130.499
+          ]
+        ],
+        "selfHostedSamples": [
+          [
+            131.374,
+            130.545
+          ],
+          [
+            127.856,
+            132.033
+          ],
+          [
+            125.626,
+            135.889
+          ],
+          [
+            148.118,
+            147.643
+          ],
+          [
+            125.854,
+            131.39
+          ],
+          [
+            130.301,
+            128.131
+          ],
+          [
+            126.102,
+            127.793
+          ],
+          [
+            131.345,
+            133.377
+          ],
+          [
+            132.865,
+            128.371
+          ],
+          [
+            131.146,
+            125.186
+          ],
+          [
+            136.528,
+            131.009
+          ],
+          [
+            158.96,
+            139.977
+          ],
+          [
+            137.859,
+            193.853
+          ],
+          [
+            129.072,
+            128.796
+          ],
+          [
+            152.388,
+            149.81
+          ],
+          [
+            147.504,
+            133.732
+          ],
+          [
+            134.897,
+            143.455
+          ],
+          [
+            142.313,
+            143.672
+          ],
+          [
+            135.854,
+            135.821
+          ],
+          [
+            134.722,
+            138.308
+          ]
+        ]
+      },
+      {
+        "name": "compare (macos-15)",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961/job/142422380740",
+        "hostedSamples": [
+          [
+            61.088,
+            56.275
+          ],
+          [
+            54.615,
+            52.776
+          ],
+          [
+            51.776,
+            47.265
+          ],
+          [
+            58.857,
+            47.091
+          ],
+          [
+            55.854,
+            52.027
+          ],
+          [
+            51.964,
+            51.427
+          ],
+          [
+            52.685,
+            46.221
+          ],
+          [
+            51.03,
+            46.536
+          ],
+          [
+            51.812,
+            47.669
+          ],
+          [
+            58.16,
+            50.412
+          ],
+          [
+            51.226,
+            49.279
+          ],
+          [
+            58.345,
+            52.301
+          ],
+          [
+            55.967,
+            53.304
+          ],
+          [
+            60.393,
+            61.319
+          ],
+          [
+            59.978,
+            58.07
+          ],
+          [
+            57.432,
+            53.937
+          ],
+          [
+            57.317,
+            51.498
+          ],
+          [
+            62.369,
+            56.218
+          ],
+          [
+            57.326,
+            60.444
+          ],
+          [
+            59.755,
+            58.223
+          ]
+        ],
+        "selfHostedSamples": [
+          [
+            65.824,
+            67.23
+          ],
+          [
+            65.891,
+            59.889
+          ],
+          [
+            53.282,
+            50.957
+          ],
+          [
+            54.396,
+            56.547
+          ],
+          [
+            57.518,
+            52.562
+          ],
+          [
+            50.406,
+            53.171
+          ],
+          [
+            51.157,
+            51.887
+          ],
+          [
+            53.224,
+            51.165
+          ],
+          [
+            51.254,
+            50.846
+          ],
+          [
+            49.942,
+            54.143
+          ],
+          [
+            52.395,
+            50.65
+          ],
+          [
+            51.905,
+            73.554
+          ],
+          [
+            50.662,
+            51.467
+          ],
+          [
+            57.467,
+            59.503
+          ],
+          [
+            59.194,
+            59.024
+          ],
+          [
+            58.811,
+            57.944
+          ],
+          [
+            59.194,
+            57.139
+          ],
+          [
+            57.846,
+            57.924
+          ],
+          [
+            58.943,
+            58.507
+          ],
+          [
+            56.07,
+            56.904
+          ]
+        ]
+      },
+      {
+        "name": "compare (ubuntu-24.04-arm)",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961/job/142422380933",
+        "hostedSamples": [
+          [
+            44.188,
+            38.338
+          ],
+          [
+            45.216,
+            39.79
+          ],
+          [
+            45.997,
+            39.792
+          ],
+          [
+            44.55,
+            39.777
+          ],
+          [
+            48.621,
+            38.802
+          ],
+          [
+            44.953,
+            40.275
+          ],
+          [
+            46.58,
+            40.72
+          ],
+          [
+            47.221,
+            39.85
+          ],
+          [
+            46.402,
+            40.292
+          ],
+          [
+            46.06,
+            39.648
+          ],
+          [
+            45.492,
+            38.553
+          ],
+          [
+            45.842,
+            38.578
+          ],
+          [
+            48.61,
+            39.828
+          ],
+          [
+            45.2,
+            40.122
+          ],
+          [
+            46.524,
+            38.277
+          ],
+          [
+            46.462,
+            39.346
+          ],
+          [
+            45.979,
+            38.831
+          ],
+          [
+            44.637,
+            39.369
+          ],
+          [
+            46.112,
+            38.81
+          ],
+          [
+            45.444,
+            38.766
+          ]
+        ],
+        "selfHostedSamples": [
+          [
+            46.689,
+            41.067
+          ],
+          [
+            47.309,
+            40.687
+          ],
+          [
+            49.445,
+            37.948
+          ],
+          [
+            45.533,
+            38.273
+          ],
+          [
+            46.443,
+            40.397
+          ],
+          [
+            44.379,
+            39.459
+          ],
+          [
+            46.497,
+            39.652
+          ],
+          [
+            46.041,
+            39.25
+          ],
+          [
+            45.172,
+            38.818
+          ],
+          [
+            46.752,
+            41.849
+          ],
+          [
+            48.361,
+            38.678
+          ],
+          [
+            46.562,
+            40.509
+          ],
+          [
+            46.018,
+            39.838
+          ],
+          [
+            45.241,
+            38.95
+          ],
+          [
+            44.209,
+            38.654
+          ],
+          [
+            44.917,
+            40.146
+          ],
+          [
+            45.859,
+            39.967
+          ],
+          [
+            45.095,
+            39.241
+          ],
+          [
+            44.937,
+            41.042
+          ],
+          [
+            43.871,
+            40.073
+          ]
+        ]
+      },
+      {
+        "name": "compare (ubuntu-24.04)",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961/job/142422380319",
+        "hostedSamples": [
+          [
+            47.851,
+            37.163
+          ],
+          [
+            41.641,
+            36.117
+          ],
+          [
+            42.972,
+            39.285
+          ],
+          [
+            43.762,
+            38.229
+          ],
+          [
+            41.495,
+            36.837
+          ],
+          [
+            40.169,
+            35.624
+          ],
+          [
+            43.295,
+            40.118
+          ],
+          [
+            41.901,
+            40.515
+          ],
+          [
+            42.132,
+            38.23
+          ],
+          [
+            48.373,
+            43.717
+          ],
+          [
+            46.512,
+            39.814
+          ],
+          [
+            42.355,
+            43
+          ],
+          [
+            45.612,
+            38.298
+          ],
+          [
+            43.424,
+            37.881
+          ],
+          [
+            39.503,
+            34.748
+          ],
+          [
+            42.292,
+            39.202
+          ],
+          [
+            42.979,
+            37.684
+          ],
+          [
+            41.078,
+            36.17
+          ],
+          [
+            41.309,
+            37.944
+          ],
+          [
+            47.682,
+            37.928
+          ]
+        ],
+        "selfHostedSamples": [
+          [
+            41.717,
+            40.29
+          ],
+          [
+            41.122,
+            36.287
+          ],
+          [
+            47.976,
+            41.371
+          ],
+          [
+            40.873,
+            42.32
+          ],
+          [
+            47.011,
+            39.729
+          ],
+          [
+            42.894,
+            38.213
+          ],
+          [
+            44.52,
+            39.571
+          ],
+          [
+            42.401,
+            39.235
+          ],
+          [
+            42.562,
+            43.181
+          ],
+          [
+            45.275,
+            40.691
+          ],
+          [
+            48.344,
+            43.719
+          ],
+          [
+            46.712,
+            39.3
+          ],
+          [
+            47.035,
+            40.999
+          ],
+          [
+            44.857,
+            42.46
+          ],
+          [
+            47.398,
+            41.779
+          ],
+          [
+            45.753,
+            38.935
+          ],
+          [
+            45.445,
+            39.88
+          ],
+          [
+            43.805,
+            38.645
+          ],
+          [
+            45.462,
+            43.019
+          ],
+          [
+            45.183,
+            52.721
+          ]
+        ]
+      },
+      {
+        "name": "compare (windows-11-arm)",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961/job/142422380851",
+        "hostedSamples": [
+          [
+            187.874,
+            169.672
+          ],
+          [
+            184.649,
+            167.557
+          ],
+          [
+            183.969,
+            169.437
+          ],
+          [
+            526.198,
+            183.751
+          ],
+          [
+            342.36,
+            215.006
+          ],
+          [
+            357.633,
+            221.098
+          ],
+          [
+            233.997,
+            231.331
+          ],
+          [
+            194.717,
+            182.587
+          ],
+          [
+            204.219,
+            189.251
+          ],
+          [
+            216.112,
+            212.838
+          ],
+          [
+            202.738,
+            185.827
+          ],
+          [
+            240.56,
+            185.588
+          ],
+          [
+            212.477,
+            188.385
+          ],
+          [
+            203.412,
+            185.119
+          ],
+          [
+            194.264,
+            192.977
+          ],
+          [
+            220.297,
+            206.579
+          ],
+          [
+            249.526,
+            197.591
+          ],
+          [
+            218.092,
+            179.057
+          ],
+          [
+            220.499,
+            183.238
+          ],
+          [
+            198.452,
+            208.761
+          ]
+        ],
+        "selfHostedSamples": [
+          [
+            252.02,
+            250.45
+          ],
+          [
+            199.963,
+            211.676
+          ],
+          [
+            200.891,
+            192.123
+          ],
+          [
+            189.431,
+            191.485
+          ],
+          [
+            204.678,
+            199.333
+          ],
+          [
+            195.774,
+            205.348
+          ],
+          [
+            200.514,
+            219.479
+          ],
+          [
+            208.624,
+            195.946
+          ],
+          [
+            189.093,
+            180.175
+          ],
+          [
+            185.372,
+            184.091
+          ],
+          [
+            184.067,
+            185.782
+          ],
+          [
+            184.723,
+            182.024
+          ],
+          [
+            184.775,
+            181.496
+          ],
+          [
+            181.95,
+            182.967
+          ],
+          [
+            183.452,
+            178.143
+          ],
+          [
+            182.184,
+            182.523
+          ],
+          [
+            184.206,
+            182.018
+          ],
+          [
+            181.798,
+            180.95
+          ],
+          [
+            186.307,
+            181.281
+          ],
+          [
+            180.8,
+            180.49
+          ]
+        ]
+      },
+      {
+        "name": "compare (windows-2025)",
+        "url": "https://github.com/setup-rust/test-setup-rust/actions/runs/46583125961/job/142422380651",
+        "hostedSamples": [
+          [
+            75.749,
+            70.862
+          ],
+          [
+            79.239,
+            74.266
+          ],
+          [
+            79.013,
+            72.181
+          ],
+          [
+            77.798,
+            72.15
+          ],
+          [
+            77.415,
+            72.235
+          ],
+          [
+            78.426,
+            73.292
+          ],
+          [
+            79.826,
+            76.741
+          ],
+          [
+            75.567,
+            69.599
+          ],
+          [
+            78.644,
+            71.866
+          ],
+          [
+            78.632,
+            72.124
+          ],
+          [
+            80.362,
+            76.869
+          ],
+          [
+            81.549,
+            71.539
+          ],
+          [
+            78.056,
+            73.162
+          ],
+          [
+            83.276,
+            75.105
+          ],
+          [
+            79.254,
+            73.629
+          ],
+          [
+            76.326,
+            69.713
+          ],
+          [
+            75.281,
+            71.265
+          ],
+          [
+            83.566,
+            71.615
+          ],
+          [
+            80.391,
+            74.166
+          ],
+          [
+            79.301,
+            72.587
+          ]
+        ],
+        "selfHostedSamples": [
+          [
+            83.722,
+            80.527
+          ],
+          [
+            84.721,
+            78.221
+          ],
+          [
+            78.275,
+            76.419
+          ],
+          [
+            83.149,
+            77.57
+          ],
+          [
+            83.534,
+            82.459
+          ],
+          [
+            81.585,
+            85.419
+          ],
+          [
+            78.861,
+            82.263
+          ],
+          [
+            83.541,
+            81.566
+          ],
+          [
+            88.615,
+            84.325
+          ],
+          [
+            82.374,
+            83.753
+          ],
+          [
+            85.802,
+            91.343
+          ],
+          [
+            85.727,
+            84.551
+          ],
+          [
+            108.362,
+            85.031
+          ],
+          [
+            86.186,
+            86.488
+          ],
+          [
+            85.805,
+            83.402
+          ],
+          [
+            83.668,
+            84.783
+          ],
+          [
+            85.811,
+            87.102
+          ],
+          [
+            84.585,
+            85.382
+          ],
+          [
+            83.749,
+            86.679
+          ],
+          [
+            86.04,
+            87.722
+          ]
+        ]
+      }
+    ]
+  }
+}

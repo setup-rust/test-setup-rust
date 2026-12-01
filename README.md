@@ -1,7 +1,8 @@
-# Rust setup benchmarks
+# Rust setup benchmarks and runner compatibility
 
-Compare the time to a usable Rust compiler on fresh GitHub-hosted runners. Each job uses one setup action, records the image’s native host and compiler, then compiles and runs a Rust program. Exact-pin jobs also invoke `cargo +<version>`. The six runner labels cover x64 and Arm64 on Ubuntu, macOS and Windows.
+Compare the time to a usable Rust compiler on fresh GitHub-hosted runners. Each job uses one setup action, records the image’s native host and compiler, then compiles and runs a Rust program. Exact-pin jobs also invoke `cargo +<version>`. The benchmark uses six runner labels across Ubuntu, macOS and Windows. The compatibility matrix also covers the other standard GitHub-hosted labels, Linux containers and registered self-hosted runners.
 
+- [December 1 runner compatibility, pre-installed Rust versions and warm setup timings](results/2026-12-01/runner-compatibility.md)
 - [December 1 cold install profiles, before-and-after timings and default setup measurements](results/2026-12-01/README.md)
 - [November 30 public action measurements and runner inventories](results/2026-11-30/README.md)
 
