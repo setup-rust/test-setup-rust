@@ -1,0 +1,70 @@
+name: Verify Rust setup
+description: Compile and run a Cargo crate with the default compiler and an exact pin.
+inputs:
+  clean:
+    description: Require a clean container without Rust or a C compiler.
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Check initial toolchain
+      id: before
+      shell: bash
+      env:
+        CLEAN: ${{ inputs.clean }}
+      run: |
+        before=none
+        if command -v rustup >/dev/null && rustup toolchain list | grep -q '^stable-'; then
+          before=$(rustc +stable -V | cut -d' ' -f2)
+        fi
+        if [[ "$CLEAN" == true ]]; then
+          for tool in rustup rustc cargo cc; do
+            if command -v "$tool"; then echo "Unexpected preinstalled $tool"; exit 1; fi
+          done
+        fi
+        echo "stable=$before" >> "$GITHUB_OUTPUT"
+    - name: Set up default compiler
+      uses: setup-rust/setup-rust@7d3f643f2456555bdff1403f4f18f285c68539fc
+      id: stable
+    - name: Test default compiler
+      shell: bash
+      env:
+        EXPECTED: ${{ steps.stable.outputs.rust-version }}
+        BEFORE: ${{ steps.before.outputs.stable }}
+        SOURCE: ${{ steps.stable.outputs.source }}
+      run: |
+        if [[ "$BEFORE" != none ]]; then
+          [[ "$SOURCE" == preinstalled && "$EXPECTED" == "$BEFORE" ]]
+        fi
+        bash "$GITHUB_ACTION_PATH/check.sh"
+    - name: Set up Rust 1.85.1
+      uses: setup-rust/setup-rust@7d3f643f2456555bdff1403f4f18f285c68539fc
+      id: pin
+      with:
+        rust-version: '1.85.1'
+        cache: 'false'
+    - name: Test exact pin
+      shell: bash
+      env:
+        EXPECTED: '1.85.1'
+        PIN: '1.85.1'
+      run: bash "$GITHUB_ACTION_PATH/check.sh"
+    - name: Reuse exact pin
+      uses: setup-rust/setup-rust@7d3f643f2456555bdff1403f4f18f285c68539fc
+      id: reuse
+      with:
+        rust-version: '1.85.1'
+        cache: 'false'
+    - name: Record result
+      shell: bash
+      env:
+        BEFORE: ${{ steps.before.outputs.stable }}
+        STABLE: ${{ steps.stable.outputs.rust-version }}
+        STABLE_SOURCE: ${{ steps.stable.outputs.source }}
+        PIN_SOURCE: ${{ steps.pin.outputs.source }}
+        REUSE: ${{ steps.reuse.outputs.source }}
+        HOST: ${{ steps.pin.outputs.host }}
+      run: |
+        [[ "$REUSE" == preinstalled ]]
+        printf 'RESULT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$HOST" "$BEFORE" "$STABLE" "$STABLE_SOURCE" "$PIN_SOURCE" "$REUSE" "${ImageVersion:-container}"
+        printf 'Host: `%s` · Default: `%s` (%s) · 1.85.1: %s · Repeat: %s\n' "$HOST" "$STABLE" "$STABLE_SOURCE" "$PIN_SOURCE" "$REUSE" >> "$GITHUB_STEP_SUMMARY"

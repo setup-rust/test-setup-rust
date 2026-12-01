@@ -1,0 +1,76 @@
+name: Runner compatibility
+on:
+  push:
+    paths:
+      - '.github/workflows/platforms.yml'
+      - 'compatibility/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hosted:
+    name: Hosted / ${{ matrix.image }}
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - ubuntu-slim
+          - ubuntu-22.04
+          - ubuntu-24.04
+          - ubuntu-26.04
+          - ubuntu-latest
+          - ubuntu-22.04-arm
+          - ubuntu-24.04-arm
+          - ubuntu-26.04-arm
+          - windows-2022
+          - windows-2025
+          - windows-2025-vs2026
+          - windows-latest
+          - windows-11-arm
+          - windows-11-vs2026-arm
+          - macos-15-intel
+          - macos-26-intel
+          - macos-15
+          - macos-26
+          - macos-latest
+          - xcode-27
+    steps:
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./compatibility
+  containers:
+    name: Container / ${{ matrix.image }} / ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:22.04', 'debian:12-slim', 'rockylinux/rockylinux:9']
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    container: ${{ matrix.image }}
+    steps:
+      - *checkout
+      - uses: ./compatibility
+        with:
+          clean: 'true'
+  portable:
+    name: Portable linker / ${{ matrix.image }}
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [macos-15-intel, macos-15, windows-2025, windows-11-arm]
+    steps:
+      - *checkout
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: 7d3f643f2456555bdff1403f4f18f285c68539fc
+          path: candidate
+          persist-credentials: false
+      - run: node compatibility/check-portable.cjs

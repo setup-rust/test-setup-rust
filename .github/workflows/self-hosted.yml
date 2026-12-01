@@ -1,0 +1,30 @@
+name: Self-hosted runner compatibility
+on:
+  workflow_dispatch:
+    inputs:
+      pool:
+        description: Unique label of the disposable runner containers
+        required: true
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [X64, ARM64]
+    name: Self-hosted / Linux / ${{ matrix.arch }}
+    runs-on: [self-hosted, linux, "${{ inputs.pool }}", "${{ matrix.arch }}"]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          test "$RUNNER_ENVIRONMENT" = self-hosted
+          test "$(id -u)" -ne 0
+          test -e /.dockerenv
+      - uses: ./compatibility
+        with:
+          clean: 'true'

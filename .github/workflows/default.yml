@@ -1,6 +1,13 @@
 name: Default setup timing
 on:
   workflow_dispatch:
+    inputs:
+      before:
+        description: Baseline setup-rust revision
+        default: '6edfecacb34ac44250ac6499857e7e1d0cd69b13'
+      after:
+        description: Candidate setup-rust revision
+        default: '5b8cd5eb1e2bcaae5493218531c6c14a546cda69'
 permissions:
   contents: read
 jobs:
@@ -18,13 +25,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 6edfecacb34ac44250ac6499857e7e1d0cd69b13
+          ref: ${{ inputs.before }}
           path: baseline
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 5b8cd5eb1e2bcaae5493218531c6c14a546cda69
+          ref: ${{ inputs.after }}
           path: optimized
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
