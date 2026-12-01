@@ -2,10 +2,13 @@ name: Cold install profile
 on:
   workflow_dispatch:
     inputs:
+      runners:
+        description: JSON array of GitHub runner labels
+        default: '["ubuntu-24.04","ubuntu-24.04-arm","macos-15-intel","macos-15","windows-2025","windows-11-arm"]'
       revision:
         description: Action to profile
         type: choice
-        options: [optimized, baseline]
+        options: [optimized, baseline, candidate]
 permissions:
   contents: read
 jobs:
@@ -15,11 +18,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15, windows-2025, windows-11-arm]
+        os: ${{ fromJSON(inputs.runners) }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Profile Rust 1.85.1 (candidate)
+        if: inputs.revision == 'candidate'
+        uses: setup-rust/setup-rust@c2b958662e7dd70614ca297b6e2f696d8896096f
+        timeout-minutes: 4
+        env:
+          NODE_OPTIONS: --require ./scripts/profile-cold.cjs
+          RUSTUP_LOG: rustup=debug
+        with:
+          rust-version: '1.85.1'
+          cache: 'false'
       - name: Profile Rust 1.85.1 (baseline)
         if: inputs.revision == 'baseline'
         uses: setup-rust/setup-rust@6edfecacb34ac44250ac6499857e7e1d0cd69b13
