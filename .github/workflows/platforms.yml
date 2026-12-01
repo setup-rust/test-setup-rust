@@ -70,7 +70,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 2f8e1d18d684f72e813084e32cae12b29da3ed18
+          ref: 4130d7210702e6135761eab76b333d24b28dcb4f
           path: candidate
           persist-credentials: false
       - run: node compatibility/check-portable.cjs
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 2f8e1d18d684f72e813084e32cae12b29da3ed18
+          ref: 4130d7210702e6135761eab76b333d24b28dcb4f
           path: candidate
           persist-credentials: false
       - uses: ./candidate
@@ -102,13 +102,13 @@ jobs:
       - run: |
           if command -v rustup; then exit 1; fi
           if command -v cc; then exit 1; fi
-      - uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
+      - uses: setup-rust/setup-rust@4130d7210702e6135761eab76b333d24b28dcb4f
         id: stable
       - run: |
           test "$(rustc -vV | sed -n 's/^host: //p')" = x86_64-unknown-linux-musl
           echo 'fn main() { println!("ready"); }' > smoke.rs
           rustc smoke.rs -o /tmp/smoke && test "$(/tmp/smoke)" = ready
-      - uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
+      - uses: setup-rust/setup-rust@4130d7210702e6135761eab76b333d24b28dcb4f
         id: pin
         with:
           rust-version: '1.85.1'
@@ -119,7 +119,7 @@ jobs:
           cd /tmp/crate
           cargo +1.85.1 run --offline
           cargo hack --version
-      - uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
+      - uses: setup-rust/setup-rust@4130d7210702e6135761eab76b333d24b28dcb4f
         id: repeat
         with:
           rust-version: '1.85.1'
@@ -140,7 +140,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 2f8e1d18d684f72e813084e32cae12b29da3ed18
+          ref: 4130d7210702e6135761eab76b333d24b28dcb4f
           path: candidate
           persist-credentials: false
       - run: |
@@ -155,7 +155,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 2f8e1d18d684f72e813084e32cae12b29da3ed18
+          ref: 4130d7210702e6135761eab76b333d24b28dcb4f
           path: candidate
           persist-credentials: false
       - run: node compatibility/check-signatures.cjs

@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: Profile Rust 1.85.1 (candidate)
         if: inputs.revision == 'candidate'
-        uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
+        uses: setup-rust/setup-rust@4130d7210702e6135761eab76b333d24b28dcb4f
         timeout-minutes: 4
         env:
           NODE_OPTIONS: --require ./scripts/profile-cold.cjs

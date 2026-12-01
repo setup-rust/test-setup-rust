@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: 2f8e1d18d684f72e813084e32cae12b29da3ed18
+          ref: 4130d7210702e6135761eab76b333d24b28dcb4f
           path: candidate
           persist-credentials: false
       - name: Time warmed self-hosted defaults
