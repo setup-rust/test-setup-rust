@@ -6,12 +6,12 @@ const { installPortableLinker } = require('../candidate/dist/portable.cjs');
 
 async function main() {
   const directory = mkdtempSync(join(tmpdir(), 'rust-portable-'));
-  const compiler = execFileSync('rustup', ['which', 'rustc', '--toolchain', 'stable'], { encoding: 'utf8' }).trim();
+  const compiler = execFileSync('rustup', ['which', 'rustc', '--toolchain', process.env.RUSTUP_TOOLCHAIN || 'stable'], { encoding: 'utf8' }).trim();
   const host = /^host: (.+)$/m.exec(execFileSync(compiler, ['-vV'], { encoding: 'utf8' }))[1].trim();
   await installPortableLinker(compiler, host);
   const windows = process.platform === 'win32';
   const paths = process.env.PATH.split(require('node:path').delimiter);
-  const linker = join(paths[0], windows ? 'link.exe' : 'cc');
+  const linker = join(paths[0], windows ? (host.endsWith('-gnu') ? 'gcc.exe' : 'link.exe') : 'cc');
   const source = join(directory, 'hello.rs');
   const exe = join(directory, 'hello.exe');
   writeFileSync(source, 'fn main() { println!("portable"); }');

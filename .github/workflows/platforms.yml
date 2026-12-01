@@ -70,7 +70,92 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: setup-rust/setup-rust
-          ref: c2b958662e7dd70614ca297b6e2f696d8896096f
+          ref: 503d17ea116ae36299a5492ce8009ba41dd54176
           path: candidate
           persist-credentials: false
       - run: node compatibility/check-portable.cjs
+  windows-gnu:
+    name: Portable linker / Windows GNU
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: 503d17ea116ae36299a5492ce8009ba41dd54176
+          path: candidate
+          persist-credentials: false
+      - uses: ./candidate
+        with:
+          host: x86_64-pc-windows-gnu
+      - run: node compatibility/check-portable.cjs
+  alpine:
+    name: Container / Alpine / x64
+    runs-on: ubuntu-24.04
+    container: node:24-alpine3.24
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: sh
+    steps:
+      - run: |
+          if command -v rustup; then exit 1; fi
+          if command -v cc; then exit 1; fi
+      - uses: setup-rust/setup-rust@503d17ea116ae36299a5492ce8009ba41dd54176
+        id: stable
+      - run: |
+          test "$(rustc -vV | sed -n 's/^host: //p')" = x86_64-unknown-linux-musl
+          echo 'fn main() { println!("ready"); }' > smoke.rs
+          rustc smoke.rs -o /tmp/smoke && test "$(/tmp/smoke)" = ready
+      - uses: setup-rust/setup-rust@503d17ea116ae36299a5492ce8009ba41dd54176
+        id: pin
+        with:
+          rust-version: '1.85.1'
+          cache: 'false'
+          tools: cargo-hack
+      - run: |
+          cargo +1.85.1 init --name smoke --bin --vcs none /tmp/crate
+          cd /tmp/crate
+          cargo +1.85.1 run --offline
+          cargo hack --version
+      - uses: setup-rust/setup-rust@503d17ea116ae36299a5492ce8009ba41dd54176
+        id: repeat
+        with:
+          rust-version: '1.85.1'
+      - env:
+          STABLE: ${{ steps.stable.outputs.rust-version }}
+          SOURCE: ${{ steps.stable.outputs.source }}
+          PIN_SOURCE: ${{ steps.pin.outputs.source }}
+          REUSE: ${{ steps.repeat.outputs.source }}
+        run: |
+          test "$REUSE" = preinstalled
+          printf 'RESULT\tx86_64-unknown-linux-musl\tnone\t%s\t%s\t%s\t%s\talpine-%s\n' "$STABLE" "$SOURCE" "$PIN_SOURCE" "$REUSE" "$(cat /etc/alpine-release)"
+  alpine-arm:
+    name: Container / Alpine / Arm64 entrypoint
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: 503d17ea116ae36299a5492ce8009ba41dd54176
+          path: candidate
+          persist-credentials: false
+      - run: |
+          docker run --rm --user node --cap-drop ALL --security-opt no-new-privileges \
+            -v "$PWD/candidate:/action:ro" -v "$PWD/compatibility:/checks:ro" \
+            node:24-alpine3.24 sh /checks/alpine.sh
+  signatures:
+    name: Rust release signatures
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: 503d17ea116ae36299a5492ce8009ba41dd54176
+          path: candidate
+          persist-credentials: false
+      - run: node compatibility/check-signatures.cjs
