@@ -2,6 +2,10 @@ name: Default setup timing
 on:
   workflow_dispatch:
     inputs:
+      self_hosted:
+        description: Also time the self-hosted path on the provisioned runner
+        type: boolean
+        default: false
       before:
         description: Baseline setup-rust revision
         default: '6edfecacb34ac44250ac6499857e7e1d0cd69b13'
@@ -39,3 +43,6 @@ jobs:
           node-version: '24'
       - name: Time alternating default setups
         run: node scripts/default-pairs.cjs baseline optimized
+      - name: Time provisioned self-hosted defaults
+        if: inputs.self_hosted
+        run: node scripts/default-pairs.cjs baseline optimized --self-hosted

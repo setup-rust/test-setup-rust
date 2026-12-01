@@ -28,3 +28,20 @@ jobs:
       - uses: ./compatibility
         with:
           clean: 'true'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: 5b8cd5eb1e2bcaae5493218531c6c14a546cda69
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: 2f8e1d18d684f72e813084e32cae12b29da3ed18
+          path: candidate
+          persist-credentials: false
+      - name: Time warmed self-hosted defaults
+        shell: bash
+        run: |
+          runtime="$(dirname "$(dirname "$RUNNER_TEMP")")/externals/node24/bin/node"
+          "$runtime" scripts/default-pairs.cjs baseline candidate --self-hosted

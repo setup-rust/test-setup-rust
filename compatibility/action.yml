@@ -24,7 +24,7 @@ runs:
         fi
         echo "stable=$before" >> "$GITHUB_OUTPUT"
     - name: Set up default compiler
-      uses: setup-rust/setup-rust@503d17ea116ae36299a5492ce8009ba41dd54176
+      uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
       id: stable
     - name: Test default compiler
       shell: bash
@@ -38,7 +38,7 @@ runs:
         fi
         bash "$GITHUB_ACTION_PATH/check.sh"
     - name: Set up Rust 1.85.1
-      uses: setup-rust/setup-rust@503d17ea116ae36299a5492ce8009ba41dd54176
+      uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
       id: pin
       with:
         rust-version: '1.85.1'
@@ -50,7 +50,7 @@ runs:
         PIN: '1.85.1'
       run: bash "$GITHUB_ACTION_PATH/check.sh"
     - name: Reuse exact pin
-      uses: setup-rust/setup-rust@503d17ea116ae36299a5492ce8009ba41dd54176
+      uses: setup-rust/setup-rust@2f8e1d18d684f72e813084e32cae12b29da3ed18
       id: reuse
       with:
         rust-version: '1.85.1'

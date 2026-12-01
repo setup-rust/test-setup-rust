@@ -14,7 +14,7 @@ async function main() {
   const linker = join(paths[0], windows ? (host.endsWith('-gnu') ? 'gcc.exe' : 'link.exe') : 'cc');
   const source = join(directory, 'hello.rs');
   const exe = join(directory, 'hello.exe');
-  writeFileSync(source, 'fn main() { println!("portable"); }');
+  writeFileSync(source, 'fn main() { std::panic::set_hook(Box::new(|_| {})); assert!(std::panic::catch_unwind(|| panic!("test")).is_err()); println!("portable"); }');
   const env = { ...process.env, DEVELOPER_DIR: join(directory, 'empty-sdk'), SDKROOT: join(directory, 'empty-sdk') };
   execFileSync(compiler, [source, '-C', 'linker=' + linker, '-o', exe], {stdio: 'inherit', env});
   if (execFileSync(exe, {encoding:'utf8'}).trim() !== 'portable') throw Error('Unexpected program output');
