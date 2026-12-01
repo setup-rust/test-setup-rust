@@ -67,7 +67,7 @@ jobs:
           echo "image=$ImageOS/$ImageVersion"
       - name: Measure setup-rust
         id: measured
-        uses: setup-rust/setup-rust@5b8cd5eb1e2bcaae5493218531c6c14a546cda69
+        uses: setup-rust/setup-rust@c293905c7f566d065af9910b8ca4df049180defe
         with:
           rust-version: ${{ matrix.case == 'latest' && 'latest' || matrix.case != 'default' && steps.select.outputs.version || '' }}
           cache: ${{ matrix.case != 'cold-pin' }}
