@@ -1,0 +1,40 @@
+name: Windows GNU C dependency
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: setup-rust revision
+        required: true
+permissions:
+  contents: read
+jobs:
+  gnu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: ${{ inputs.revision }}
+          path: measured
+          persist-credentials: false
+      - uses: ./measured
+        with:
+          host: x86_64-pc-windows-gnu
+      - name: Compile C with cc-rs and call it from Rust
+        working-directory: fixtures/windows-gnu-c
+        shell: bash
+        env:
+          CC_ENABLE_DEBUG_OUTPUT: '1'
+        run: |
+          rustc -vV | grep -Fx 'host: x86_64-pc-windows-gnu'
+          gcc -dumpmachine | grep -Fx 'x86_64-w64-mingw32'
+          gcc --version
+          cargo test --locked -vv

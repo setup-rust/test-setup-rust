@@ -1,0 +1,60 @@
+name: Latest stable profile
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: setup-rust revision
+        required: true
+      actions:
+        description: Actions to profile
+        default: '["setup-rust","dtolnay"]'
+permissions:
+  contents: read
+jobs:
+  profile:
+    name: ${{ matrix.action }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2025, windows-11-arm]
+        action: ${{ fromJSON(inputs.actions) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: setup-rust/setup-rust
+          ref: ${{ inputs.revision }}
+          path: measured
+          persist-credentials: false
+      - name: Record image compiler and components
+        shell: bash
+        run: |
+          rustc +stable -vV
+          rustup component list --installed --toolchain stable
+      - name: Profile setup-rust
+        if: matrix.action == 'setup-rust'
+        uses: ./measured
+        env:
+          NODE_OPTIONS: --require ./scripts/profile-cold.cjs
+          RUSTUP_LOG: rustup=debug
+        with:
+          rust-version: latest
+      - name: Profile dtolnay
+        if: matrix.action == 'dtolnay'
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        env:
+          RUSTUP_LOG: rustup=debug
+        with:
+          toolchain: stable
+      - name: Verify stable
+        shell: bash
+        run: |
+          rustc -vV
+          rustup component list --installed --toolchain stable
+          echo 'fn main() {}' > "$RUNNER_TEMP/main.rs"
+          rustc +stable "$RUNNER_TEMP/main.rs" -o "$RUNNER_TEMP/hello.exe"
+          "$RUNNER_TEMP/hello.exe"
